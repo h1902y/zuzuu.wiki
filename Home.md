@@ -24,6 +24,7 @@ The **extended user guide** — how-tos, per-host detail, troubleshooting. The r
 
 - [[Getting Started]] — install → first trace in two minutes
 - [[Faculty Home]] — what `mns init` scaffolds and why
+- [[Knowledge]] — items, triple search, the review gate
 - [[Guardrails]] — enforced rules on tool calls
 - Host guides: [[Claude Code]] · [[Codex]] · [[Gemini CLI]] · [[OpenCode]]
 - [[Troubleshooting]] — `mns doctor` and the usual suspects

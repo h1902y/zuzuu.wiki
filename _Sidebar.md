@@ -3,6 +3,7 @@
 **Use it**
 - [[Getting Started]]
 - [[Faculty Home]]
+- [[Knowledge]]
 - [[Guardrails]]
 - [[Troubleshooting]]
 
