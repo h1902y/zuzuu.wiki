@@ -1,0 +1,27 @@
+# Guardrails — enforced, not advisory
+
+Declarative rules evaluated **on every tool call** before it runs (Claude Code `PreToolUse` gate, installed by `mns enable`).
+
+## Rules
+`.mns/guardrails/rules.json`:
+```json
+{
+  "version": 1,
+  "rules": [
+    { "id": "no-root-wipe",  "action": "deny", "tool": "Bash", "pattern": "rm\\s+-[a-z]*r[a-z]*\\s+/(\\s|$)", "reason": "destructive delete at filesystem root" },
+    { "id": "no-secret-reads", "action": "deny", "tool": "*", "pattern": "\\.env(\\.|\\b)|id_rsa|\\.pem\\b", "reason": "secret material should not enter the context" },
+    { "id": "confirm-force-push", "action": "ask", "tool": "Bash", "pattern": "git\\s+push\\s+.*--force", "reason": "force-push rewrites shared history" }
+  ]
+}
+```
+- `action`: `deny` (block, with your reason shown to the agent) · `ask` (escalate to the human permission prompt) · `allow`
+- `tool`: exact tool name or `*`; `pattern`: regex over the tool's input
+- **Severity wins**: deny > ask > allow — rule order can never silently disarm a deny
+- Edit, commit, done — rules are plain data, versioned in git
+
+## Design guarantees
+- **Fail-open:** a malformed rule, bad regex, or missing file blocks **nothing** — a guardrail bug must never break your agent. Errors mean the host's normal permission flow applies.
+- **Observed:** every matched decision is logged (`.mns/live/guardrails-<session>.jsonl`) — the safety trail joins the trace.
+- The gate exits 0 always; silence = no opinion.
+
+Current scope: Claude Code (live). OpenCode gate via `tool.execute.before`: [#2](https://github.com/h1902y/motorsandsensors/issues/2).

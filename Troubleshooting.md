@@ -1,0 +1,14 @@
+# Troubleshooting
+
+**Start with `mns doctor`** — it checks Node version, git, the faculty home, detected hosts, and reconciles lost sessions.
+
+| Symptom | Cause / fix |
+|---|---|
+| `no host detected` | No supported agent has data on this machine. Use one once (in any project), then retry. |
+| `mns capture` finds no session for this repo | The agent must have run *in this project* at least once (Claude scopes transcripts by directory). |
+| Session stuck at `active` after a killed terminal | Expected — no host emits an end signal on kill. Run `mns doctor`; it captures the full session from the transcript and marks it `abandoned`. |
+| Guardrail didn't block | Rules **fail open** by design: check `rules.json` parses (`mns doctor`), the `tool` matches, and the regex hits the tool *input*. Matched decisions log to `.mns/live/guardrails-<session>.jsonl`. |
+| Faculty block missing from `CLAUDE.md`/`AGENTS.md` | Re-run `mns init` (idempotent; also upgrades older block versions in place). |
+| Node errors on OpenCode capture | Node ≥ 22 required (`node:sqlite`). |
+
+Still stuck? [Open a bug](https://github.com/h1902y/motorsandsensors/issues/new/choose) with `mns doctor` output.

@@ -1,1 +1,30 @@
-# motors & sensors wiki
+# motors & sensors
+
+**Give the coding agent you already run — Claude Code, Codex, Gemini CLI, OpenCode — evolving faculties, with host-agnostic OpenTelemetry session tracing.** Zero dependencies.
+
+```bash
+npm install -g motorsandsensors
+mns init && mns enable
+```
+
+## This wiki
+
+The **extended user guide** — how-tos, per-host detail, troubleshooting. The repo keeps the canon:
+
+| Where | What |
+|---|---|
+| [README](https://github.com/h1902y/motorsandsensors#readme) | front door — what works today |
+| [docs/DESIGN.md](https://github.com/h1902y/motorsandsensors/blob/main/docs/DESIGN.md) | the canonical design & decisions |
+| [experiments/LOG.md](https://github.com/h1902y/motorsandsensors/blob/main/experiments/LOG.md) | the build journal (hypothesis → proof → conclusions) |
+| **this wiki** | guides for *using* what's shipped |
+
+> Everything documented here is shipped **and verified against real sessions** — the project's standing rule. Designed-but-unbuilt things live in DESIGN, not here.
+
+## Pages
+
+- [[Getting Started]] — install → first trace in two minutes
+- [[Faculty Home]] — what `mns init` scaffolds and why
+- [[Guardrails]] — enforced rules on tool calls
+- Host guides: [[Claude Code]] · [[Codex]] · [[Gemini CLI]] · [[OpenCode]]
+- [[Troubleshooting]] — `mns doctor` and the usual suspects
+- [[Roadmap]] — where this is going
