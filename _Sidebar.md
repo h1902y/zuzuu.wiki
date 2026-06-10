@@ -12,6 +12,7 @@
 - [[Codex]]
 - [[Gemini CLI]]
 - [[OpenCode]]
+- [[pi]]
 
 **Project**
 - [[Roadmap]]

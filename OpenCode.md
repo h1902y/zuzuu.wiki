@@ -4,14 +4,23 @@
 |---|---|
 | post-hoc capture | ✅ rich: `session → turn → tool` with durations + status |
 | live capture | ✅ plugin (`mns enable --host opencode`) |
-| guardrails gate | ⏳ next ([#2](https://github.com/h1902y/motorsandsensors/issues/2)) |
+| guardrails gate | ✅ plugin `tool.execute.before` (throws to block) |
 
 ## How capture works
 OpenCode (≥1.16) stores sessions in SQLite (`~/.local/share/opencode/opencode.db`). mns reads it via Node's built-in `node:sqlite` — still zero dependencies. Tool parts carry `state.time.start/end` and status, so spans get real durations and errors.
 
-## Live mode
-`mns enable --host opencode` drops a plugin in `.opencode/plugin/mns.js` that fires on `session.created` / `session.idle` — try-wrapped and detached, it can never break OpenCode. `mns disable --host opencode` removes it.
+## Enable live capture + the gate
+```bash
+mns enable --host opencode      # writes .opencode/plugins/mns.js
+mns disable --host opencode     # removes it
+```
+The plugin (in `.opencode/plugins/`, the documented default — a legacy singular `.opencode/plugin/` is migrated automatically) does two things, both try-wrapped/fail-open so they can never break OpenCode:
+- **Capture** — fires on `session.created` / `session.idle` / `session.deleted` (detached, fire-and-forget) → re-parses the session.
+- **Gate** — `tool.execute.before` runs the shared mns guardrails engine and **throws** on a `deny`, which blocks the tool; OpenCode surfaces the reason. Verified end-to-end (a gated `read` was blocked with *"guardrail block-notes: notes are gated"*).
+
+## The gate, precisely
+`tool.execute.before(input, output)` — `input.tool` is the tool name, `input.sessionID` the session, and the tool's args are on **`output.args`**. mns blocks by throwing; the throw is structural (only an intentional `deny` throws — any engine/spawn error fails open and the tool proceeds). `ask`-action rules **defer** to OpenCode's own permission flow (the `permission.ask` hook doesn't fire for auto-allowed tools, so it isn't relied on as the gate). See [[Guardrails]].
 
 ## Worth knowing
-- `session.idle` is **per-turn** (like Claude's `Stop`); `session.deleted` only fires on deletion. So OpenCode has the same no-clean-end shape as Claude — `mns doctor` reconciles.
+- `session.idle` is **per-turn** (like Claude's `Stop`); `session.deleted` only fires on deletion. Same no-clean-end shape as Claude — `mns doctor` reconciles. `properties.sessionID` is present on every session event.
 - Requires Node ≥ 22 for the SQLite reader.

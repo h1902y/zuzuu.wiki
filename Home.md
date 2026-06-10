@@ -1,6 +1,6 @@
 # motors & sensors
 
-**Give the coding agent you already run — Claude Code, Codex, Gemini CLI, OpenCode — evolving faculties, with host-agnostic OpenTelemetry session tracing.** Zero dependencies.
+**Give the coding agent you already run — Claude Code, Codex, Gemini CLI, OpenCode, pi — evolving faculties, with host-agnostic OpenTelemetry session tracing.** Zero dependencies.
 
 ```bash
 npm install -g motorsandsensors
@@ -26,6 +26,6 @@ The **extended user guide** — how-tos, per-host detail, troubleshooting. The r
 - [[Faculty Home]] — what `mns init` scaffolds and why
 - [[Knowledge]] — items, triple search, the review gate
 - [[Guardrails]] — enforced rules on tool calls
-- Host guides: [[Claude Code]] · [[Codex]] · [[Gemini CLI]] · [[OpenCode]]
+- Host guides: [[Claude Code]] · [[Codex]] · [[Gemini CLI]] · [[OpenCode]] · [[pi]]
 - [[Troubleshooting]] — `mns doctor` and the usual suspects
 - [[Roadmap]] — where this is going

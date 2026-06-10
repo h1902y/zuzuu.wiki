@@ -10,7 +10,7 @@ Live tracking: [issues](https://github.com/h1902y/motorsandsensors/issues) · [m
 | **Memory** — what HAPPENED | [#14](https://github.com/h1902y/motorsandsensors/issues/14) | session distiller (trace → curated entry) | recall serving | reflection: episodes → semantic candidates |
 | **Actions** — how to DO | [#15](https://github.com/h1902y/motorsandsensors/issues/15) | runbook serving proof | trace-mined action candidates | schema-assist → crystallization (typed DAG) |
 | **Instructions** — who to BE | [#16](https://github.com/h1902y/motorsandsensors/issues/16) | serving proof ([#1](https://github.com/h1902y/motorsandsensors/issues/1)) | instructions mining from traces | generation pinning (rollback = flip pointer) |
-| **Guardrails** — what NOT to do | [#17](https://github.com/h1902y/motorsandsensors/issues/17) | ✅ gate on Claude · Gemini · Codex (interactive) · OpenCode port ([#2](https://github.com/h1902y/motorsandsensors/issues/2)) | decisions → GUARDRAIL trace spans | inspector pipeline v2 (PII/redaction/rewrite) |
+| **Guardrails** — what NOT to do | [#17](https://github.com/h1902y/motorsandsensors/issues/17) | ✅ gate on all 5 hosts (Claude · Gemini · Codex-interactive · OpenCode · pi) | decisions → GUARDRAIL trace spans | inspector pipeline v2 (PII/redaction/rewrite) |
 
 ## Three host-anatomy components (we observe & steer, never own)
 

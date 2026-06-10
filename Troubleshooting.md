@@ -12,5 +12,8 @@
 | Node errors on OpenCode capture | Node ≥ 22 required (`node:sqlite`). |
 | Codex live capture / gate not firing | Codex hooks fire **interactively only** — `codex exec` (headless) fires none (v0.138.0). Run `codex` interactively and trust the hooks (`/hooks`). Headless Codex still works with post-hoc `mns capture`. |
 | Gemini gate didn't block, but the model refused anyway | The model may **self-censor** before issuing the tool call, so the gate never sees it — that's the model, not mns. To confirm the gate itself, use a rule the model won't pre-refuse. Real blocks log to `.mns/live/guardrails-<session>.jsonl`. |
+| pi: extension / gate not loading headless | `pi -p` shows no trust prompt, so a project-local `.pi/extensions/` is skipped unless trusted. Pass `--approve` (or trust the project once interactively). |
+| OpenCode/pi gate seems silent (no block, no capture) | First check the host's **model actually ran** — an invalid/quota'd API key means no tool call ever happens, so nothing to gate or capture. Confirm with any working provider (e.g. OpenRouter: `--provider openrouter --model google/gemini-2.5-flash` for pi; `opencode auth login` for OpenCode). The mns plumbing is independent of the model. |
+| `opencode run` hangs after a tool call | A known upstream OpenCode issue (process doesn't exit post-tool); the gate decision still fires *before* the tool, so blocks + the guardrails log land regardless. Pass `-m <provider/model>`. |
 
 Still stuck? [Open a bug](https://github.com/h1902y/motorsandsensors/issues/new/choose) with `mns doctor` output.

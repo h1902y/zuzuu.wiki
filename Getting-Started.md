@@ -25,9 +25,12 @@ mns trace --last
 mns enable                     # Claude Code: lifecycle hooks + the PreToolUse guardrails gate
 mns enable --host gemini-cli   # Gemini CLI: settings.json hooks (capture + gate)
 mns enable --host codex        # Codex: .codex/hooks.json (capture + gate; interactive only)
-mns enable --host opencode     # OpenCode: a plugin on its event bus (capture)
+mns enable --host opencode     # OpenCode: a bus plugin (capture + tool.execute.before gate)
+mns enable --host pi           # pi: a .pi/extensions/ extension (capture + tool_call gate)
 ```
-Then just work. Sessions record themselves (`active → completed`); killed terminals are reconciled by `mns doctor` from the transcript still on disk — nothing is lost.
+All five hosts now have live capture **and** an enforced guardrails gate. Then just work. Sessions record themselves (`active → completed`); killed terminals are reconciled by `mns doctor` from the transcript still on disk — nothing is lost.
+
+> pi headless (`pi -p`) needs `--approve` to load the project extension; Codex live capture + gate are interactive-only.
 
 ## Where your data lives
 - `.mns/sessions.json` — small **tracked** index; every session linked to the git commit it ran at

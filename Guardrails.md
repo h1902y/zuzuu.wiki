@@ -1,6 +1,6 @@
 # Guardrails — enforced, not advisory
 
-Declarative rules evaluated **on every tool call** before it runs, installed by `mns enable`. The same host-agnostic engine runs on **Claude Code** (`PreToolUse`), **Gemini CLI** (`BeforeTool`), and **Codex** (`PreToolUse`, interactive only) — only the per-host block-response format differs.
+Declarative rules evaluated **on every tool call** before it runs, installed by `mns enable`. The same host-agnostic engine runs on **all five hosts** — Claude Code (`PreToolUse`), Gemini CLI (`BeforeTool`), Codex (`PreToolUse`, interactive only), OpenCode (plugin `tool.execute.before`), and pi (extension `tool_call`) — only the per-host block-response format differs.
 
 ## Rules
 `.mns/guardrails/rules.json`:
@@ -20,8 +20,16 @@ Declarative rules evaluated **on every tool call** before it runs, installed by 
 - Edit, commit, done — rules are plain data, versioned in git
 
 ## Design guarantees
-- **Fail-open:** a malformed rule, bad regex, or missing file blocks **nothing** — a guardrail bug must never break your agent. Errors mean the host's normal permission flow applies.
+- **Fail-open:** a malformed rule, bad regex, or missing file blocks **nothing** — a guardrail bug must never break your agent. Errors mean the host's normal permission flow applies. (On OpenCode/pi the gate runs in-host: the block throw/`{block}` is computed structurally, so an engine or spawn error can never be mistaken for a deny.)
 - **Observed:** every matched decision is logged (`.mns/live/guardrails-<session>.jsonl`) — the safety trail joins the trace.
 - The gate exits 0 always; silence = no opinion.
 
-Per-host block format: Claude Code & Codex use `hookSpecificOutput:{permissionDecision:"deny"}`; Gemini CLI uses `{decision:"deny",reason}`. Codex is **interactive-only** (`codex exec` fires no hooks). OpenCode gate via `tool.execute.before` is the remaining rung: [#2](https://github.com/h1902y/motorsandsensors/issues/2).
+## Per-host block format
+| Host | How a `deny` blocks |
+|---|---|
+| Claude Code, Codex | `hookSpecificOutput:{permissionDecision:"deny"}` (Codex interactive-only) |
+| Gemini CLI | `{decision:"deny",reason}` |
+| OpenCode | plugin **throws** from `tool.execute.before` |
+| pi | extension returns `{block:true,reason}` from `tool_call` |
+
+**`ask`:** native human prompt on Claude Code; on the others `ask` **defers** to the host's own permission flow (only `deny` hard-blocks). The full inspector pipeline (PII/redaction/rewrite) is still [design](https://github.com/h1902y/motorsandsensors/issues/17).
