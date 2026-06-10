@@ -1,6 +1,6 @@
 # Guardrails — enforced, not advisory
 
-Declarative rules evaluated **on every tool call** before it runs (Claude Code `PreToolUse` gate, installed by `mns enable`).
+Declarative rules evaluated **on every tool call** before it runs, installed by `mns enable`. The same host-agnostic engine runs on **Claude Code** (`PreToolUse`), **Gemini CLI** (`BeforeTool`), and **Codex** (`PreToolUse`, interactive only) — only the per-host block-response format differs.
 
 ## Rules
 `.mns/guardrails/rules.json`:
@@ -10,7 +10,7 @@ Declarative rules evaluated **on every tool call** before it runs (Claude Code `
   "rules": [
     { "id": "no-root-wipe",  "action": "deny", "tool": "Bash", "pattern": "rm\\s+-[a-z]*r[a-z]*\\s+/(\\s|$)", "reason": "destructive delete at filesystem root" },
     { "id": "no-secret-reads", "action": "deny", "tool": "*", "pattern": "\\.env(\\.|\\b)|id_rsa|\\.pem\\b", "reason": "secret material should not enter the context" },
-    { "id": "confirm-force-push", "action": "ask", "tool": "Bash", "pattern": "git\\s+push\\s+.*--force", "reason": "force-push rewrites shared history" }
+    { "id": "confirm-force-push", "action": "ask", "tool": "Bash", "pattern": "git\\b.*\\bpush\\b.*--force", "reason": "force-push rewrites shared history" }
   ]
 }
 ```
@@ -24,4 +24,4 @@ Declarative rules evaluated **on every tool call** before it runs (Claude Code `
 - **Observed:** every matched decision is logged (`.mns/live/guardrails-<session>.jsonl`) — the safety trail joins the trace.
 - The gate exits 0 always; silence = no opinion.
 
-Current scope: Claude Code (live). OpenCode gate via `tool.execute.before`: [#2](https://github.com/h1902y/motorsandsensors/issues/2).
+Per-host block format: Claude Code & Codex use `hookSpecificOutput:{permissionDecision:"deny"}`; Gemini CLI uses `{decision:"deny",reason}`. Codex is **interactive-only** (`codex exec` fires no hooks). OpenCode gate via `tool.execute.before` is the remaining rung: [#2](https://github.com/h1902y/motorsandsensors/issues/2).

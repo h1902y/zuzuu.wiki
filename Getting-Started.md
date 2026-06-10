@@ -23,7 +23,9 @@ mns trace --last
 ## Go invisible (live capture + guardrails)
 ```bash
 mns enable                     # Claude Code: lifecycle hooks + the PreToolUse guardrails gate
-mns enable --host opencode     # OpenCode: a plugin on its event bus
+mns enable --host gemini-cli   # Gemini CLI: settings.json hooks (capture + gate)
+mns enable --host codex        # Codex: .codex/hooks.json (capture + gate; interactive only)
+mns enable --host opencode     # OpenCode: a plugin on its event bus (capture)
 ```
 Then just work. Sessions record themselves (`active → completed`); killed terminals are reconciled by `mns doctor` from the transcript still on disk — nothing is lost.
 
