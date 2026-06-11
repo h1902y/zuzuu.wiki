@@ -1,10 +1,10 @@
-# The Faculty Home (`mns init`)
+# The Faculty Home (`zuzuu init`)
 
-`mns init` scaffolds **`agent/`** — your coding agent's home, **in the open**. Unlike a hidden dotfolder, you see it the moment you open the project: the five faculties are obvious subdirs, `agent/README.md` explains the whole model, and everything here is yours to read, edit, and version in git. Only machine internals are dot-prefixed + git-ignored (`agent/.traces/`, `agent/.live/`, `agent/knowledge/.index.db`). It is **git-style**: context-aware, idempotent, never destructive.
+`zuzuu init` scaffolds **`agent/`** — your coding agent's home, **in the open**. Unlike a hidden dotfolder, you see it the moment you open the project: the five faculties are obvious subdirs, `agent/README.md` explains the whole model, and everything here is yours to read, edit, and version in git. Only machine internals are dot-prefixed + git-ignored (`agent/.traces/`, `agent/.live/`, `agent/knowledge/.index.db`). It is **git-style**: context-aware, idempotent, never destructive.
 
-> Came from an older version? `agent/` replaces the old hidden `.mns/`. Legacy projects auto-migrate on the next `mns init` (or run `mns migrate --home`) — git records clean renames.
+> Came from an older version? `agent/` replaces the old hidden `.mns/`. Legacy projects auto-migrate on the next `zuzuu init` (or run `zuzuu migrate --home`) — git records clean renames.
 
-**See it explained, any time:** `mns explain` (the 5 faculties + how graduation works) · `mns inbox` (what's pending your approval) · `mns review` (approve/reject — each approval mints a generation checkpoint) · `mns generation show <id>` (what changed).
+**See it explained, any time:** `zuzuu explain` (the 5 faculties + how graduation works) · `zuzuu inbox` (what's pending your approval) · `zuzuu review` (approve/reject — each approval mints a generation checkpoint) · `zuzuu generation show <id>` (what changed).
 
 | You run it in… | What happens |
 |---|---|

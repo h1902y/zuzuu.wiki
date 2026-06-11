@@ -1,6 +1,6 @@
 # Guardrails — enforced, not advisory
 
-Declarative rules evaluated **on every tool call** before it runs, installed by `mns enable`. The same host-agnostic engine runs on **all five hosts** — Claude Code (`PreToolUse`), Gemini CLI (`BeforeTool`), Codex (`PreToolUse`, interactive only), OpenCode (plugin `tool.execute.before`), and pi (extension `tool_call`) — only the per-host block-response format differs.
+Declarative rules evaluated **on every tool call** before it runs, installed by `zuzuu enable`. The same host-agnostic engine runs on **all five hosts** — Claude Code (`PreToolUse`), Gemini CLI (`BeforeTool`), Codex (`PreToolUse`, interactive only), OpenCode (plugin `tool.execute.before`), and pi (extension `tool_call`) — only the per-host block-response format differs.
 
 ## Rules
 `agent/guardrails/rules.json`:
@@ -32,4 +32,4 @@ Declarative rules evaluated **on every tool call** before it runs, installed by 
 | OpenCode | plugin **throws** from `tool.execute.before` |
 | pi | extension returns `{block:true,reason}` from `tool_call` |
 
-**`ask`:** native human prompt on Claude Code; on the others `ask` **defers** to the host's own permission flow (only `deny` hard-blocks). The full inspector pipeline (PII/redaction/rewrite) is still [design](https://github.com/h1902y/motorsandsensors/issues/17).
+**`ask`:** native human prompt on Claude Code; on the others `ask` **defers** to the host's own permission flow (only `deny` hard-blocks). The full inspector pipeline (PII/redaction/rewrite) is still [design](https://github.com/h1902y/zuzuu/issues/17).
