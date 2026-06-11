@@ -4,7 +4,7 @@ What's TRUE about your project — as **items you can read in git** and your age
 
 ## An item
 
-`.mns/knowledge/items/<id>.md` — text in your voice + typed metadata, registry-governed:
+`agent/knowledge/items/<id>.md` — text in your voice + typed metadata, registry-governed:
 
 ```markdown
 ---
@@ -24,7 +24,7 @@ provenance:
 The test suite runs with npm test.
 ```
 
-Types, attribute keys (with value validation), and relation types (with inverses) live in `.mns/knowledge/registry/` — also reviewable files.
+Types, attribute keys (with value validation), and relation types (with inverses) live in `agent/knowledge/registry/` — also reviewable files.
 
 ## Three searches, one store
 
