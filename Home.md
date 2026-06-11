@@ -4,6 +4,8 @@
 
 ```bash
 npm install -g motorsandsensors
+mns code                     # no agent yet? one command: faculty-equipped OpenCode
+# — or wrap the agent you already run —
 mns init && mns enable
 ```
 

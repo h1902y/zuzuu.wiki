@@ -2,14 +2,21 @@
 
 ## Prerequisites
 - **Node ≥ 22** (the OpenCode adapter uses the built-in `node:sqlite`)
-- At least one supported coding agent you've actually used — a session must exist to capture.
+- For the *wrap-your-own-agent* path: at least one supported coding agent you've used (a session must exist to capture). **Not needed for `mns code`** — it brings OpenCode.
 
 ## Install
 ```bash
 npm install -g motorsandsensors    # zero dependencies; provides the `mns` command
 ```
 
-## Two minutes to a first trace
+## Option A — `mns code` (no agent yet? one command)
+```bash
+cd your-project
+mns code        # scaffolds the faculty home, installs + wires OpenCode, launches it
+```
+`mns code` is the **bundled-host** path: it ensures the `.mns/` faculty home, **detects OpenCode and offers to install it** on first run (`npm i -g opencode-ai` — a runtime peer, never an npm dependency, so mns stays zero-dep), wires the mns plugin (live capture + the guardrails gate + the session digest), and launches the real `opencode` interactively. We **configure + launch, never fork or drive** it. Flags: `[dir]`, `--model M` (forwarded to OpenCode), `--yes` (skip the install prompt), `-- …` (passthrough to opencode).
+
+## Option B — wrap the agent you already run · two minutes to a first trace
 ```bash
 cd your-project
 mns init        # scaffold the agent faculty home (.mns/) — behaves like git init

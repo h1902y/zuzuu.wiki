@@ -1,5 +1,7 @@
 # Host guide — OpenCode
 
+> **OpenCode is also mns's bundled default host.** `mns code` ([[Getting Started|Getting-Started]]) installs + wires + launches it in one command — the fastest way to a faculty-equipped agent if you don't already run one.
+
 | Capability | State |
 |---|---|
 | post-hoc capture | ✅ rich: `session → turn → tool` with durations + status |
