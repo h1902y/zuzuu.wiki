@@ -24,13 +24,12 @@ Pending proposals, ranked by `zuzuu eval`, one card at a time — payload, evide
 
 Every agent session runs on its own `zz/session-<id>` branch — created when the session opens, checkpointed after every agent turn (secret files are never swept in), and **squash-merged back as one clean `session:` commit on main** when it ends. You never touch git: one main, one working branch, never more. If a session is interrupted, the next visit shows **"You left work here — Continue / Merge & start fresh"**; the footer shows `● session · N checkpoints` while one is live. CLI equivalents: `zuzuu session status|merge|continue|discard`. Conflicts are never auto-resolved (the branch stays for your hands), and nothing is ever pushed.
 
-Starting a session is a card, not a shell: pick a detected host (Claude Code · Gemini CLI · Codex · pi · OpenCode) and its own interface fills the pane — no `user@host %` prompt, the host CLI runs directly. A plain terminal stays one click away.
+Starting a session is a card, not a shell: pick a detected host (Claude Code · Gemini CLI · Codex · pi · OpenCode) and its own interface fills the pane — no `user@host %` prompt, the host CLI runs directly. Sessions are host sessions, period — there is no plain-terminal mode.
 
-## The workbench (IDE view)
+## The workbench
 
-The classic three panes — file tree · embedded terminal (real PTY) · Monaco editor/preview — plus the zuzuu layer:
+Three panes: **files** (left, with search folded in as a transient ⌘F state) · **the session** (center — your host's own interface) · **the brain** (right panel). The right panel rests on **Pulse** — generation, pending approvals, the live digest, the generations timeline, recent sessions — with a tab per faculty: pending proposals (approve/reject inline), items that open straight into the built-in editor, `project.md` and `rules.json` front-and-center. Select any file and the panel becomes a full Monaco editor; `‹ faculties` flips back without losing your tabs.
 
-- **Files-only sidebar** — the tree, plus search folded in as a transient state (⌘F or the icon; Esc returns to the tree). Faculty files are plain markdown/JSON — edit them like anything else.
 - **Status-bar chips** — active generation + pending count (one click to review), and the session indicator (checkpoints · merge · continue).
 - Everything refreshes live when `.zuzuu/` changes (run `zuzuu distill` in the terminal and watch the badge move).
 
