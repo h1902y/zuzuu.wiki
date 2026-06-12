@@ -3,7 +3,7 @@
 Declarative rules evaluated **on every tool call** before it runs, installed by `zuzuu enable`. The same host-agnostic engine runs on **all five hosts** — Claude Code (`PreToolUse`), Gemini CLI (`BeforeTool`), Codex (`PreToolUse`, interactive only), OpenCode (plugin `tool.execute.before`), and pi (extension `tool_call`) — only the per-host block-response format differs.
 
 ## Rules
-`agent/guardrails/rules.json`:
+`.zuzuu/guardrails/rules.json`:
 ```json
 {
   "version": 1,
@@ -21,7 +21,7 @@ Declarative rules evaluated **on every tool call** before it runs, installed by 
 
 ## Design guarantees
 - **Fail-open:** a malformed rule, bad regex, or missing file blocks **nothing** — a guardrail bug must never break your agent. Errors mean the host's normal permission flow applies. (On OpenCode/pi the gate runs in-host: the block throw/`{block}` is computed structurally, so an engine or spawn error can never be mistaken for a deny.)
-- **Observed:** every matched decision is logged (`agent/.live/guardrails-<session>.jsonl`) — the safety trail joins the trace.
+- **Observed:** every matched decision is logged (`.zuzuu/.live/guardrails-<session>.jsonl`) — the safety trail joins the trace.
 - The gate exits 0 always; silence = no opinion.
 
 ## Per-host block format

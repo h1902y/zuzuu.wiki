@@ -21,8 +21,8 @@ pi auto-discovers project extensions from `.pi/extensions/` and loads `.ts` nati
 In non-interactive mode (`pi -p`, `--mode json/rpc`) pi does **not** show a trust prompt, so a project-local extension is silently skipped unless the project is already trusted — pass `--approve` (or trust the project once interactively). In print mode pi's UI is a no-op, so the gate **auto-decides**: `deny` hard-blocks, `ask` defers.
 
 ## How capture works
-pi writes sessions to `~/.pi/agent/sessions/--<cwd-dashes>--/<timestamp>_<uuid>.jsonl` — JSONL with a `{type:"session",…}` header and entries linked by `id`/`parentId` (a tree), which maps directly onto zuzuu's span model. The zuzuu adapter parses that file (the extension passes its path via `ctx.sessionManager.getSessionFile()`). Tool calls in assistant messages pair with `role:"toolResult"` messages by `toolCallId` for real durations + error status.
+pi writes sessions to `~/.pi/.zuzuu/sessions/--<cwd-dashes>--/<timestamp>_<uuid>.jsonl` — JSONL with a `{type:"session",…}` header and entries linked by `id`/`parentId` (a tree), which maps directly onto zuzuu's span model. The zuzuu adapter parses that file (the extension passes its path via `ctx.sessionManager.getSessionFile()`). Tool calls in assistant messages pair with `role:"toolResult"` messages by `toolCallId` for real durations + error status.
 
 ## Worth knowing
 - No clean per-session end on kill → `zuzuu doctor` reconciles from the session file on disk.
-- Default provider/model come from `~/.pi/agent/settings.json`; any provider with a working key works (e.g. `--provider openrouter --model google/gemini-2.5-flash`).
+- Default provider/model come from `~/.pi/.zuzuu/settings.json`; any provider with a working key works (e.g. `--provider openrouter --model google/gemini-2.5-flash`).

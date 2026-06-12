@@ -1,5 +1,7 @@
 # Roadmap — the 5 + 3 map
 
+Product-experience roadmap (six workstreams: home/onboarding → visual workbench → faculty-health UX → marketplace templates → tasks faculty → efficiency benchmark): [DESIGN §13](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md#13-product-experience--roadmap--the-six-workstreams-added-2026-06-12).
+
 Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](https://github.com/h1902y/zuzuu/milestones) · [board](https://github.com/users/h1902y/projects/1). Each faculty/component has an **epic** with its phased checklist.
 
 ## Five faculties (we build these)

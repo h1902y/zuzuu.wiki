@@ -19,4 +19,4 @@ Gemini's `~/.gemini/tmp/<project>/logs.json` is a flat user-prompt timeline — 
 **Completeness varies by host by design** — same core, thinner adapter where the host logs less. The *hook surface* is now full (capture + gate); the *transcript richness* is the remaining gap. Recovering Gemini tool spans from checkpoints: [#3](https://github.com/h1902y/zuzuu/issues/3).
 
 ## The gate
-A denied tool call (per `agent/guardrails/rules.json`) is blocked before it runs and the agent is told why — verified end-to-end: a gated `read_file` returned *"blocked by an zuzuu guardrail."* Gemini has no "ask" decision, so `ask`-action rules defer to Gemini's own approval prompt; only `deny` hard-blocks. See [[Guardrails]].
+A denied tool call (per `.zuzuu/guardrails/rules.json`) is blocked before it runs and the agent is told why — verified end-to-end: a gated `read_file` returned *"blocked by an zuzuu guardrail."* Gemini has no "ask" decision, so `ask`-action rules defer to Gemini's own approval prompt; only `deny` hard-blocks. See [[Guardrails]].
