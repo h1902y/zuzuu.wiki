@@ -17,7 +17,7 @@ The **extended user guide** — how-tos, per-host detail, troubleshooting. The r
 |---|---|
 | [README](https://github.com/h1902y/zuzuu#readme) | front door — what works today |
 | [docs/DESIGN.md](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md) | the canonical design & decisions |
-| [experiments/LOG.md](https://github.com/h1902y/zuzuu/blob/main/experiments/LOG.md) | the build journal (hypothesis → proof → conclusions) |
+| [docs/LOG.md](https://github.com/h1902y/zuzuu/blob/main/docs/LOG.md) | the build journal (hypothesis → proof → conclusions) |
 | **this wiki** | guides for *using* what's shipped |
 
 > Everything documented here is shipped **and verified against real sessions** — the project's standing rule. Designed-but-unbuilt things live in DESIGN, not here.
