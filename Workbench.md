@@ -3,7 +3,7 @@
 The visual way to run zuzuu — a local browser app over your project and its `.zuzuu/` faculty home. **Nothing leaves your machine**: a localhost daemon (token-gated) serves the UI; every faculty mutation goes through the `zuzuu` CLI itself.
 
 ```bash
-zuzuu web        # installs @zuzuucodes/web on demand (runtime peer), launches, prints the URL
+zuzuu web        # the bundled workbench — ships with the CLI; launches and prints the URL
 ```
 
 ## Home
@@ -30,6 +30,6 @@ The classic three panes — file tree · embedded terminal (real PTY) · Monaco 
 
 ## Requirements & notes
 
-- The `zuzuu` CLI on PATH (`npm i -g @zuzuucodes/cli`). Without it the dashboard still renders from files, but mutations are disabled with an install hint (the daemon refuses to reimplement faculty writes — one gate, one source of truth).
+- Everything ships in one install: `npm i -g @zuzuucodes/cli` includes the workbench (its runtime deps are optional — a failed native build degrades the workbench, never the CLI; `--omit=optional` skips it for minimal installs). The daemon refuses to reimplement faculty writes — mutations always go through the CLI (one gate, one source of truth).
 - Node ≥ 22. The daemon binds localhost only, with a per-launch token.
-- Manual install (instead of `zuzuu web`): `npm i -g @zuzuucodes/web && zuzuu-web <project-dir>`.
+- Direct daemon entry (instead of `zuzuu web`): the `zuzuu-web <project-dir>` binary ships with the CLI.
