@@ -6,7 +6,7 @@
 
 ## Install
 ```bash
-npm install -g zuzuu    # zero dependencies; provides the `zuzuu` command
+npm install -g zuzuu    # zero dependencies; provides the `zz` (or `zuzuu`) command
 ```
 
 ## Option A — `zuzuu code` (no agent yet? one command)
