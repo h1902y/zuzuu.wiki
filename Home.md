@@ -25,6 +25,7 @@ The **extended user guide** — how-tos, per-host detail, troubleshooting. The r
 ## Pages
 
 - [[Getting Started]] — install → first trace in two minutes
+- [[Workbench]] — the visual way to run zuzuu (`zuzuu web`)
 - [[Faculty Home]] — what `zuzuu init` scaffolds and why
 - [[Knowledge]] — items, triple search, the review gate
 - [[Guardrails]] — enforced rules on tool calls

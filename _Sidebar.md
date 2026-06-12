@@ -2,6 +2,7 @@
 
 **Use it**
 - [[Getting Started]]
+- [[Workbench]]
 - [[Faculty Home]]
 - [[Knowledge]]
 - [[Guardrails]]
