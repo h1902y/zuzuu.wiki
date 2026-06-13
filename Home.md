@@ -1,10 +1,10 @@
 # zuzuu
 
-**Give the coding agent you already run — Claude Code, Codex, Gemini CLI, OpenCode, pi — evolving faculties, with host-agnostic OpenTelemetry session tracing.** Zero dependencies.
+**Give the coding agent you already run — Claude Code, Codex, Gemini CLI, OpenCode, pi — evolving modules, with host-agnostic OpenTelemetry session tracing.** Zero dependencies.
 
 ```bash
 npm install -g @zuzuucodes/cli
-zuzuu code                     # no agent yet? one command: faculty-equipped OpenCode
+zuzuu code                     # no agent yet? one command: fully-equipped OpenCode
 # — or wrap the agent you already run —
 zuzuu init && zuzuu enable
 ```

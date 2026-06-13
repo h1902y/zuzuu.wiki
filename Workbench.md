@@ -28,7 +28,7 @@ Starting a session is a card, not a shell: pick a detected host (Claude Code · 
 
 ## The workbench
 
-Three panes: **files** (left, with search folded in as a transient ⌘F state) · **the session** (center — your host's own interface) · **the brain** (right panel). The right panel rests on **Pulse** — generation, pending approvals, the live digest, the generations timeline, recent sessions — with a card per module: pending proposals (approve/reject inline), items that open straight into the built-in editor, `project.md` and `rules.json` front-and-center. Select any file and the panel becomes a full Monaco editor; `‹ faculties` flips back without losing your tabs.
+Three panes: **files** (left, with search folded in as a transient ⌘F state) · **the session** (center — your host's own interface) · **the brain** (right panel). The right panel rests on **Pulse** — generation, pending approvals, the live digest, the generations timeline, recent sessions — , cards per module: pending proposals (approve/reject inline), items that open straight into the built-in editor, `project.md` and `rules.json` front-and-center. Select any file and the panel becomes a full Monaco editor; `‹ modules` flips back without losing your tabs.
 
 - **Status-bar chips** — active generation + pending count (one click to review), and the session indicator (checkpoints · merge · continue).
 - Everything refreshes live when `.zuzuu/` changes (run `zuzuu distill` in the terminal and watch the badge move).
