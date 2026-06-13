@@ -1,6 +1,6 @@
 # The Workbench (`zuzuu web`)
 
-The visual way to run zuzuu — a local browser app over your project and its `.zuzuu/` faculty home. **Nothing leaves your machine**: a localhost daemon (token-gated) serves the UI; every faculty mutation goes through the `zuzuu` CLI itself.
+The visual way to run zuzuu — a local browser app over your project and its `.zuzuu/` module home. **Nothing leaves your machine**: a localhost daemon (token-gated) serves the UI; every module mutation goes through the `zuzuu` CLI itself.
 
 ```bash
 zuzuu web        # the bundled workbench — ships with the CLI; launches and prints the URL
@@ -8,7 +8,7 @@ zuzuu web        # the bundled workbench — ships with the CLI; launches and pr
 
 ## Home
 
-`zuzuu web` lands on **Home**: your agent's status (active generation · pending approvals), the live digest, the five faculty cards (click to drill in), the generations timeline, and recent sessions. Three buttons run the whole loop:
+`zuzuu web` lands on **Home**: your agent's status (active generation · pending approvals), the live digest, the five module cards (click to drill in), the generations timeline, and recent sessions. Three buttons run the whole loop:
 
 - **Start agent session ▾** — pick a detected host (Claude Code · Gemini CLI · Codex · pi, greyed when not installed; OpenCode is always available — it launches `zuzuu code`, which installs it on demand). The host opens in a real embedded terminal, pre-wired with capture + the guardrails gate.
 - **Review N proposals** — the graduation ceremony in the browser (below).
@@ -28,13 +28,13 @@ Starting a session is a card, not a shell: pick a detected host (Claude Code · 
 
 ## The workbench
 
-Three panes: **files** (left, with search folded in as a transient ⌘F state) · **the session** (center — your host's own interface) · **the brain** (right panel). The right panel rests on **Pulse** — generation, pending approvals, the live digest, the generations timeline, recent sessions — with a tab per faculty: pending proposals (approve/reject inline), items that open straight into the built-in editor, `project.md` and `rules.json` front-and-center. Select any file and the panel becomes a full Monaco editor; `‹ faculties` flips back without losing your tabs.
+Three panes: **files** (left, with search folded in as a transient ⌘F state) · **the session** (center — your host's own interface) · **the brain** (right panel). The right panel rests on **Pulse** — generation, pending approvals, the live digest, the generations timeline, recent sessions — with a card per module: pending proposals (approve/reject inline), items that open straight into the built-in editor, `project.md` and `rules.json` front-and-center. Select any file and the panel becomes a full Monaco editor; `‹ faculties` flips back without losing your tabs.
 
 - **Status-bar chips** — active generation + pending count (one click to review), and the session indicator (checkpoints · merge · continue).
 - Everything refreshes live when `.zuzuu/` changes (run `zuzuu distill` in the terminal and watch the badge move).
 
 ## Requirements & notes
 
-- Everything ships in one install: `npm i -g @zuzuucodes/cli` includes the workbench (its runtime deps are optional — a failed native build degrades the workbench, never the CLI; `--omit=optional` skips it for minimal installs). The daemon refuses to reimplement faculty writes — mutations always go through the CLI (one gate, one source of truth).
+- Everything ships in one install: `npm i -g @zuzuucodes/cli` includes the workbench (its runtime deps are optional — a failed native build degrades the workbench, never the CLI; `--omit=optional` skips it for minimal installs). The daemon refuses to reimplement module writes — mutations always go through the CLI (one gate, one source of truth).
 - Node ≥ 22. The daemon binds localhost only, with a per-launch token.
 - Direct daemon entry (instead of `zuzuu web`): the `zuzuu-web <project-dir>` binary ships with the CLI.

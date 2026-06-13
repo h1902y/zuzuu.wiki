@@ -3,7 +3,7 @@
 **Use it**
 - [[Getting Started]]
 - [[Workbench]]
-- [[Faculty Standard]]
+- [[Module Standard]]
 - [[Faculty Home]]
 - [[Knowledge]]
 - [[Guardrails]]
