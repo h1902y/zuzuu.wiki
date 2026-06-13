@@ -4,7 +4,7 @@
 - [[Getting Started]]
 - [[Workbench]]
 - [[Module Standard]]
-- [[Faculty Home]]
+- [[Module Home]]
 - [[Knowledge]]
 - [[Guardrails]]
 - [[Troubleshooting]]

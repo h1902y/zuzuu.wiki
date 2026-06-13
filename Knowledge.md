@@ -1,4 +1,4 @@
-# The Knowledge faculty
+# The Knowledge module
 
 What's TRUE about your project — as **items you can read in git** and your agent treats as ground truth.
 
