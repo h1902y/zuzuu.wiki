@@ -26,6 +26,20 @@ Every agent session runs on its own `zz/session-<id>` branch — created when th
 
 Starting a session is a card, not a shell: pick a detected host (Claude Code · Gemini CLI · Codex · pi · OpenCode) and its own interface fills the pane — no `user@host %` prompt, the host CLI runs directly. Sessions are host sessions, period — there is no plain-terminal mode.
 
+## Run several agents at once
+
+Each agent session gets **its own git worktree** (a separate checked-out copy of your project on its session branch, under `.zuzuu/.worktrees/`, git-ignored), so you can run **multiple agents concurrently** — each works in isolation without colliding over one working tree, and your main checkout never switches branches under you. Start a second host and it opens its own session tab alongside the first. When a session ends it squash-merges back to main as usual (merges are serialized, so two finishing at once never clash); a conflict leaves that worktree in place for your hands. `zuzuu doctor` cleans up worktrees left by a crashed session. CLI: `zuzuu session worktree list|open|close|discard`.
+
+## What changed · save & restore a session
+
+- **What changed** — every session has a *Changes* view (and `zuzuu session diff <id>`): the files it added/changed, with per-file diffs, for both live and finished sessions.
+- **Session manifest** — `zuzuu session manifest <id>` shows (and `--write` saves to `.zuzuu/manifests/<id>.json`) a portable, content-addressed definition of a session: host, state, branch/commit, trace pointer, counts. It's git-tracked, so it travels with your repo.
+- **Restore** — `zuzuu session restore <id>` reconstitutes a session's worktree from its manifest (re-opening its branch, or recreating a gone branch from the recorded commit) so you can pick the work back up.
+
+## Replay a recording
+
+Save a session's terminal output as an asciicast (`.cast`) and the workbench plays it back with a seekable scrubber. Recordings include **per-command chapter markers** (from the shell-integration's command marks), so you can jump straight to the command you care about instead of scrubbing blind.
+
 ## The workbench
 
 Three panes: **files** (left, with search folded in as a transient ⌘F state) · **the session** (center — your host's own interface) · **the brain** (right panel). The right panel rests on **Pulse** — generation, pending approvals, the live digest, the generations timeline, recent sessions — , cards per module: pending proposals (approve/reject inline), items that open straight into the built-in editor, `project.md` and `rules.json` front-and-center. Select any file and the panel becomes a full Monaco editor; `‹ modules` flips back without losing your tabs.

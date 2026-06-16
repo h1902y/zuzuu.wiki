@@ -20,7 +20,7 @@ Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](
 |---|---|---|
 | **Cognition** (the loop) | [#18](https://github.com/h1902y/zuzuu/issues/18) | versioned instruction blocks ✓ · subagent trace nesting · MCP serving |
 | **Model** (the engine) | [#19](https://github.com/h1902y/zuzuu/issues/19) | token/cost extraction → spans + `zuzuu status` |
-| **Workspace** (the arena) | [#20](https://github.com/h1902y/zuzuu/issues/20) | git linkage ✓ · per-session diff stats · worktree scoping |
+| **Workspace** (the arena) | [#20](https://github.com/h1902y/zuzuu/issues/20) | git linkage ✓ · per-session diff stats ✓ · per-session worktrees ✓ (concurrent agents) · portable session manifest + restore ✓ · navigable recording markers ✓ · _next: cloud tier (containers, Fly sync) — infra-gated_ |
 
 ## The spine
 
