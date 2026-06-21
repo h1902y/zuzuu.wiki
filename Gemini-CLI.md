@@ -2,21 +2,13 @@
 
 | Capability | State |
 |---|---|
-| post-hoc capture | ✅ thin: `session → turn` (user prompts) |
-| live capture | ✅ hooks (`SessionStart` · `AfterAgent` · `SessionEnd`) |
-| guardrails gate | ✅ `BeforeTool` → blocks via `{decision:"deny"}` |
+| observe (mine sessions) | ✅ thin — session listing only (honest gap, below) |
+| lifecycle hook + gate | ⏳ not yet wired in v2 (see *Status* below) |
 
-## Enable live capture + the gate
-```bash
-zuzuu enable --host gemini-cli      # writes project .gemini/settings.json hooks
-zuzuu disable --host gemini-cli     # removes only zuzuu's hook entries
-```
-Hooks fire in **both** interactive and headless (`gemini -p`) mode, and **project-level `.gemini/settings.json` is honored** (no global config needed). Each hook command is wrapped to always exit 0 — it can never break your agent. Generated `.gemini/settings.json` is git-ignored.
+## How observe works — the honest thin host
+Gemini's `~/.gemini/tmp/<project>/logs.json` is a **flat user-prompt timeline** — it carries no tool calls (those live in separate checkpoint files). So zuzuu's Gemini adapter lists sessions but mines **no shell signals** — an honest capture gap, not a core difference. Same contract as every host, thinner data.
 
-## How capture works
-Gemini's `~/.gemini/tmp/<project>/logs.json` is a flat user-prompt timeline — no tool calls (those live in separate `chats/` checkpoint files, not yet parsed). So Gemini traces show the prompt cadence of a session, without the tool tree. Live capture re-parses that log on each `AfterAgent` (turn) and `SessionEnd`; Gemini emits a **clean `SessionEnd`**, so sessions close cleanly (no staleness reconcile needed).
+This is **host-agnosticity demonstrated, not asserted**: the host-blind core iterates detected adapters and calls their uniform interface; Gemini simply has less on disk to mine.
 
-**Completeness varies by host by design** — same core, thinner adapter where the host logs less. The *hook surface* is now full (capture + gate); the *transcript richness* is the remaining gap. Recovering Gemini tool spans from checkpoints: [#3](https://github.com/h1902y/zuzuu/issues/3).
-
-## The gate
-A denied tool call (per `.zuzuu/guardrails/rules.json`) is blocked before it runs and the agent is told why — verified end-to-end: a gated `read_file` returned *"blocked by an zuzuu guardrail."* Gemini has no "ask" decision, so `ask`-action rules defer to Gemini's own approval prompt; only `deny` hard-blocks. See [[Guardrails]].
+## Status
+The v2 rebuild ships the **observe adapter** (session listing). The live hook + the enforced gate are currently wired for **Claude Code only**; re-wiring Gemini's `.gemini/settings.json` hook block — and recovering tool spans from Gemini's checkpoint files so it stops being thin — is on the [[Roadmap]].

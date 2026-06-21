@@ -1,28 +1,20 @@
 # Host guide — pi
 
-[pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) (`@earendil-works/pi-coding-agent`) is zuzuu's 5th supported host — and the eventual [[Roadmap|Stage-3]] owned-harness target. Here it's covered as a normal *wrapped* host.
+[pi](https://www.npmjs.com/package/@earendil-works/pi-coding-agent) (`@earendil-works/pi-coding-agent`) is zuzuu's 5th supported host — and the eventual owned-harness target (see [[Roadmap]]). Here it's a normal *observed* host.
 
 | Capability | State |
 |---|---|
-| post-hoc capture | ✅ rich: `session → turn → tool` with real durations |
-| live capture | ✅ extension (`zuzuu enable --host pi`) |
-| guardrails gate | ✅ extension `tool_call` → `{block:true}` |
+| observe (mine sessions) | ✅ rich — real shell calls + isError status |
+| lifecycle hook + gate | ⏳ extension not yet wired in v2 (see *Status*) |
 
-## Enable live capture + the gate
-```bash
-zuzuu enable --host pi       # writes .pi/extensions/mns.ts
-zuzuu disable --host pi      # removes it
-```
-pi auto-discovers project extensions from `.pi/extensions/` and loads `.ts` natively (via jiti — no build step). The extension is graceful (fail-open; never blocks on an engine error):
-- **Capture** — fires on `session_start` / `turn_end` / `session_shutdown` (detached) → re-parses the session.
-- **Gate** — on `tool_call`, runs the shared zuzuu engine and returns `{ block: true, reason }` on a `deny`. pi awaits the handler, so the block lands before the tool runs. Verified end-to-end (a gated `bash` was blocked).
+## How observe works
+pi writes sessions as JSONL under `~/.pi/agent/sessions/<slug>/<timestamp>_<uuid>.jsonl` — a `{type:"session",…}` header then entries linked by `id`/`parentId`. zuzuu's adapter reads it: shell calls are assistant `content[].toolCall`s (name `bash`/`shell`), command = `arguments.command`, with failure read from the paired `toolResult.isError` matched by `toolCallId`. Mined signals feed the proposal loop.
 
-### ⚠️ Headless needs `--approve`
-In non-interactive mode (`pi -p`, `--mode json/rpc`) pi does **not** show a trust prompt, so a project-local extension is silently skipped unless the project is already trusted — pass `--approve` (or trust the project once interactively). In print mode pi's UI is a no-op, so the gate **auto-decides**: `deny` hard-blocks, `ask` defers.
+> `zz observe` mines pi sessions directly from disk — no wiring needed.
 
-## How capture works
-pi writes sessions to `~/.pi/.zuzuu/sessions/--<cwd-dashes>--/<timestamp>_<uuid>.jsonl` — JSONL with a `{type:"session",…}` header and entries linked by `id`/`parentId` (a tree), which maps directly onto zuzuu's span model. The zuzuu adapter parses that file (the extension passes its path via `ctx.sessionManager.getSessionFile()`). Tool calls in assistant messages pair with `role:"toolResult"` messages by `toolCallId` for real durations + error status.
+## Status — observe today, extension next
+The v2 rebuild ships the **observe adapter**. The live capture/gate **extension** (the `.pi/extensions/` `tool_call` handler returning `{block:true}` on a deny) is currently wired for **Claude Code's hook only**; re-wiring the pi extension is on the [[Roadmap]].
 
 ## Worth knowing
-- No clean per-session end on kill → `zuzuu doctor` reconciles from the session file on disk.
-- Default provider/model come from `~/.pi/.zuzuu/settings.json`; any provider with a working key works (e.g. `--provider openrouter --model google/gemini-2.5-flash`).
+- Headless `pi -p` shows no trust prompt, so a project-local extension is skipped unless trusted (pass `--approve`). This will matter once the extension is re-wired; observe (post-hoc) is unaffected.
+- A killed session emits no clean end → `zz doctor` surfaces the leftover branch; `zz observe` still mines the session file on disk.

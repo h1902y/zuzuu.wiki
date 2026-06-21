@@ -1,36 +1,48 @@
-# The Module Standard
+# The Module Standard — one envelope
 
-Every module stores its items the same way: **one file per item — markdown with a strict YAML frontmatter envelope.**
+Everything in zuzuu is an **envelope**: a markdown body + YAML frontmatter, distinguished by `type`. A **note** is an envelope; a **module**'s manifest is the same envelope. There is no second format.
 
 ```markdown
 ---
-id: no-root-wipe              # [a-z0-9-]
-module: guardrails           # knowledge · memory · actions · instructions · guardrails
-kind: rule                    # per-module kinds (fact/entity/command · episode · runbook/script · steering/amendment · rule)
-title: "destructive delete at filesystem root"
-status: active                # active | archived
-created_at: 2026-06-12T18:54:18Z
-provenance:                   # where it came from (sessions, refs)
-payload:                      # module-typed machine fields, validated by <module>/schema.json
-  action: deny
-  tool: Bash
-  pattern: "rm\\s+-[a-z]*r[a-z]*\\s+/(\\s|$)"
+type: rule                       # the ONLY required field (OKF rule)
+title: No destructive delete at filesystem root
+action: deny
+tool: Bash
+pattern: rm\s[-\w\s]*\s['"]?/['"]?(?=\s|$|[;&|'"])
 ---
-Optional prose body — rationale, instructions, notes.
+Blocks `rm -rf /` (bare root) and its long-flag/quoted/tab variants;
+allows deletes under a path like `/tmp/x`.
 ```
 
-- **Where:** `.zuzuu/<module>/items/<id>.md` (memory: `entries/`; actions: `actions/<slug>/ACTION.md` — SKILL.md-shaped folders with scripts as siblings).
-- **Schemas:** the envelope is defined once at `.zuzuu/schema.json`; each module's `payload` is typed by `.zuzuu/<module>/schema.json`. `zuzuu module audit`/`doctor` report violations loudly; the enforcement gate stays fail-open.
-- **Pipelines:** `zuzuu module items <module> --jsonl` streams envelopes one per line (grep/jq-friendly); `--json` gives an array; `zuzuu module schema <module> --json` prints the schema. The workbench consumes only this shape.
-- **Why markdown + frontmatter, not JSON?** It's where the agent ecosystem's protocols converged (SKILL.md, AGENTS.md, rules files), it diffs beautifully in git, and one-file-per-item makes concurrent hook writes safe. JSON stays where it belongs: machine schemas and the transport.
-- Migrating an older home: `zuzuu migrate --items` (also runs automatically on `zuzuu init`).
+- **Only `type` is required**, and **unknown keys are always preserved** — so the brain can learn new vocabulary without migrations. The frontmatter we emit is the JSON-compatible subset of YAML (so a real YAML parser can read it), but zuzuu parses it itself, with **zero dependencies**.
+- **The id is the filename**, never a frontmatter field: `.zuzuu/<module>/items/<id>.md`.
+- **Why markdown + frontmatter, not JSON?** It's where the agent ecosystem converged (SKILL.md, AGENTS.md, rules files), it diffs beautifully in git, and one-file-per-note makes concurrent hook writes safe. JSON stays where it belongs: the index and the transport.
 
-## A module is a module
+## note › module › project
 
-Each module ships a **`module.json` manifest** — id, kinds, payload schema, declared hooks, and a `ui` descriptor (icon/accent/teaching copy) the workbench renders cards from. The five built-ins implement the full module contract (miner, digest section, proposal apply/validate; guardrails adds the tool gate). **A manifest-only "declarative module" works today**: drop `<name>/module.json` + `schema.json` into `.zuzuu/` and it appears in `zuzuu module overview`, gets workbench cards, and validates items — no code. Code hooks for third-party modules arrive with the marketplace.
+| level | what it is | on disk |
+|---|---|---|
+| **note** | the atom — one fact, optionally runnable | `<module>/items/<id>.md` |
+| **module** | a goal-shaped collection of notes | `<module>/module.md` (the manifest) + `items/` + `proposals/` |
+| **project** | the home for one repo | `.zuzuu/` (git-citizen, at the repo root) |
 
-CLI: `zuzuu module overview --json` (all modules, one call) · `zuzuu module manifest <f> --json` · `zuzuu sessions --json` · `zuzuu session inspect <id> --json` (trace summary + per-module mined signals).
+A **module is generic** — it differs from another only by its `module.md` manifest, which declares `zu_type`/`note_type`, an `enhance.goal`, an optional `schema`, and which **capabilities** it exposes. There is no per-module code: adding a module is dropping a `module.md` in.
+
+A **runnable note** carries a `run` (and an optional `policy` with a containment tier + a `run.allow` allowlist) — that's how `zz act` executes a curated procedure. See [[Knowledge]] and [[Guardrails]] for typed examples.
+
+## Inspect it
+```bash
+zz module list                       # the modules + their capabilities
+zz query <module> [text]             # search notes (FTS + a typed link graph)
+zz check [module]                    # integrity: broken links · orphans · stale
+```
+Migrating an older home (per-module `module.json` + kind-typed items)? `zz migrate` upgrades it to the envelope model.
 
 ## Generations are per-module
 
-Each module owns its **generation** lineage — approving its proposals advances *that* module (`Knowledge → gen_006`), independent of the others. A **checkpoint** pins one generation per module into a coherent whole-brain version you can roll back to. CLI: `zuzuu module <m> generations | generation rollback <id>` · `zuzuu checkpoint list | mint | rollback <id>`. Rollback restores item bytes exactly; displaced items are parked in `_rolledback/`, never deleted.
+Each module owns its **generation** lineage — approving a proposal advances *that* module, independent of the others. A **checkpoint** pins one generation per module into a coherent whole-brain version. Rollback restores note bytes exactly by flipping a pointer — never a `git revert`.
+
+```bash
+zz module <m> generations            # the lineage (● = active)
+zz module <m> rollback <n>           # restore a pinned moment
+```

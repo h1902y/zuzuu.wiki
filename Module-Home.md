@@ -1,27 +1,27 @@
-# The Module Home (`zuzuu init`)
+# The Module Home (`zz init`)
 
-`zuzuu init` scaffolds **`.zuzuu/`** — your agent's home, **hidden like `.git` and just as yours**. It stays out of your file tree (no name clashes, no clutter in an existing project), but nothing about it is opaque: everything inside is plain text you can read, edit, and version in git, and the CLI is the porcelain — `zuzuu status` / `zuzuu explain` / `zuzuu digest` show you exactly what the agent knows and what's pending your approval. The only *visible* change `init` makes is a small managed block in your instruction files (`CLAUDE.md`/`AGENTS.md`) and three `.gitignore` lines — `init` narrates all of this when you run it. Machine internals are further dot-prefixed + git-ignored inside the home (`.zuzuu/.traces/`, `.zuzuu/.live/`, `.zuzuu/knowledge/.index.db`). It is **git-style**: context-aware, idempotent, never destructive.
+`zz init` scaffolds **`.zuzuu/`** — your agent's home, **hidden like `.git` and just as yours**. It's a **git-citizen**: it plants `.zuzuu/` at your repo root and **never `git init`s** its own. It stays out of your file tree (no name clashes, no clutter), but nothing about it is opaque — everything inside is plain text you can read, edit, and version, and the CLI is the porcelain (`zz status` / `zz explain` / `zz digest` show exactly what the agent knows and what's pending your approval). The only *visible* change `init` makes is a few `.gitignore` lines for the ephemeral paths. It is **idempotent** and **brownfield-safe** — it writes each file once, clobbers nothing, and reports what it skipped.
 
-> Came from an older version? `.zuzuu/` replaces the earlier visible `agent/` home (and the `.mns/` before that). Legacy `agent/` projects auto-migrate on the next `zuzuu init` (or run `zuzuu migrate --home`) — the migration only touches an `agent/` dir that contains zuzuu's `agent.json`, so an unrelated `agent/` folder of yours is never moved. Git records clean renames.
-
-**See it explained, any time:** `zuzuu explain` (the 5 modules + how graduation works) · `zuzuu inbox` (what's pending your approval) · `zuzuu review` (approve/reject — each approval mints a generation checkpoint) · `zuzuu generation show <id>` (what changed).
-
-| You run it in… | What happens |
-|---|---|
-| an empty dir | full scaffold + `AGENTS.md`/`CLAUDE.md` created pointing your agent at its modules |
-| an existing project | `.zuzuu/` added + a small versioned block injected into your existing instruction files — your text is never touched |
-| an initialized project | "Reinitialized" — restores missing pieces only; re-running is byte-identical |
+> Came from a pre-v2 home (per-module `module.json` + kind-typed items)? Run `zz migrate` — it converts each `module.json` → a `module.md` envelope, folds `kind` → `type`, and preserves runnable actions. Git records clean renames.
 
 ## The five modules
 
 | Folder | Module | What belongs there |
 |---|---|---|
-| `knowledge/` | semantic — what's TRUE | verified project facts/entities (ground truth for the agent) |
-| `memory/` | episodic — what HAPPENED | curated session recollections, distilled from traces |
-| `actions/` | procedural — how to DO | named runbooks/procedures |
-| `instructions/` | directive — who to BE | project steering (`project.md`) |
-| `guardrails/` | protective — what NOT to do | **enforced** rules (`rules.json`) — see [[Guardrails]] |
+| `knowledge/` | semantic — what's TRUE | verified project facts/entities |
+| `memory/` | episodic — what HAPPENED | curated session recollections |
+| `actions/` | procedural — how to DO | named, runnable procedures |
+| `instructions/` | directive — who to BE | project steering |
+| `guardrails/` | protective — what NOT to do | **enforced** tool-call rules — see [[Guardrails]] |
 
-The injected instruction-file block tells your agent to read these with its own tools — works on any host, zero MCP.
+Each module is just a `module.md` manifest + `items/` + `proposals/`. They're generic — the difference between them is the manifest (its `note_type`, `enhance.goal`, and the capabilities it exposes). `init` seeds the guardrails module with the hard-won rules (no-root-wipe, no-secret-reads, confirm-force-push).
 
-`.zuzuu/` also holds the observe layer: `sessions.json` (tracked index), `.traces/` (OTLP blobs, ignored), `.live/` (transient liveness state, ignored).
+## See it explained, any time
+```bash
+zz explain [home|loop|modules|verbs]   # what this home is, in plain words
+zz digest                              # the session-start brief — what's learned + what's pending
+zz review                              # the gate: approve/reject mined proposals (each approval mints a generation)
+zz module <m> generations              # the lineage you can roll back to
+```
+
+`.zuzuu/` also holds the loop's machinery, dot-prefixed + git-ignored: `.live/` (transient session state), `.generations/` (content-addressed snapshots), and the per-module `proposals/` queue (tracked). The durable brain — your notes and the module manifests — is plain tracked markdown.

@@ -1,27 +1,23 @@
-# Roadmap — the 5 + 3 map
+# Roadmap
 
-Product-experience roadmap (six workstreams: home/onboarding → visual workbench → module-health UX → marketplace templates → tasks module → efficiency benchmark): [DESIGN §13](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md#13-product-experience--roadmap--the-six-workstreams-added-2026-06-12).
+The core was rebuilt greenfield in 2026-06 — the **envelope/note model**, the **five verbs**, the human-gated **loop**, and a concept-filed `src/` (~3.8k lines, zero-dep). What's shipped + verified is documented here; the *why* and the longer arc live in [docs/DESIGN.md](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md) and the build journal [docs/LOG.md](https://github.com/h1902y/zuzuu/blob/main/docs/LOG.md). Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](https://github.com/h1902y/zuzuu/milestones).
 
-Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](https://github.com/h1902y/zuzuu/milestones) · [board](https://github.com/users/h1902y/projects/1). Each module/component has an **epic** with its phased checklist.
+## Shipped (verified)
+- **The envelope** — one md+frontmatter format; note › module › project; zero-dep parse/serialize.
+- **The five verbs** — `query` (FTS + graph over a `node:sqlite` index) · `act` (run a note, gated, with a `run.allow` allowlist) · `check` (integrity) · `enhance` + `review` (the loop).
+- **observe (Design B)** — re-parse the transcript, never drive the host; mine recurring commands/files/failures → routed proposals. Adapters for **5 hosts** (Claude Code · Codex · Gemini CLI · OpenCode · pi).
+- **The human gate** — every write to the brain through `zz review`; content-addressed generations + whole-brain checkpoints, rollback = pointer flip.
+- **Guardrails** — the enforced `PreToolUse` gate (rules are notes; fail-open; raw-command matching; ReDoS-guarded).
+- **Session management** — session = git branch; per-session worktrees (concurrency); portable manifest + restore; navigable recording markers.
+- **The CLI + workbench** — `zz` veneer over one `api`; the visual workbench (`zz web`).
 
-## Five modules (we build these)
-
-| Module | Epic | Phase 1 | Phase 2 | Phase 3 (designed) |
-|---|---|---|---|---|
-| **Knowledge** — what's TRUE | [#13](https://github.com/h1902y/zuzuu/issues/13) | entity resolution v1 → `knowledge/` ([#6](https://github.com/h1902y/zuzuu/issues/6), **v0.2**) | knowledge-ops eval lens | relational → graph → vector substrate ladder |
-| **Memory** — what HAPPENED | [#14](https://github.com/h1902y/zuzuu/issues/14) | session distiller (trace → curated entry) | recall serving | reflection: episodes → semantic candidates |
-| **Actions** — how to DO | [#15](https://github.com/h1902y/zuzuu/issues/15) | runbook serving proof | trace-mined action candidates | schema-assist → crystallization (typed DAG) |
-| **Instructions** — who to BE | [#16](https://github.com/h1902y/zuzuu/issues/16) | serving proof ([#1](https://github.com/h1902y/zuzuu/issues/1)) | instructions mining from traces | generation pinning (rollback = flip pointer) |
-| **Guardrails** — what NOT to do | [#17](https://github.com/h1902y/zuzuu/issues/17) | ✅ gate on all 5 hosts (Claude · Gemini · Codex-interactive · OpenCode · pi) | decisions → GUARDRAIL trace spans | inspector pipeline v2 (PII/redaction/rewrite) |
-
-## Three host-anatomy components (we observe & steer, never own)
-
-| Component | Epic | Our surfaces |
-|---|---|---|
-| **Cognition** (the loop) | [#18](https://github.com/h1902y/zuzuu/issues/18) | versioned instruction blocks ✓ · subagent trace nesting · MCP serving |
-| **Model** (the engine) | [#19](https://github.com/h1902y/zuzuu/issues/19) | token/cost extraction → spans + `zuzuu status` |
-| **Workspace** (the arena) | [#20](https://github.com/h1902y/zuzuu/issues/20) | git linkage ✓ · per-session diff stats ✓ · per-session worktrees ✓ (concurrent agents) · portable session manifest + restore ✓ · navigable recording markers ✓ · _next: cloud tier (containers, Fly sync) — infra-gated_ |
+## Next
+- **Host hook/gate parity** — the lifecycle hook + enforced gate are wired for **Claude Code**; re-wire the per-host enable for Codex (`.codex/hooks.json`), Gemini (`.gemini/settings.json`), OpenCode (plugin), pi (extension). observe already covers all five.
+- **Real containment for `act`** — bundle Anthropic's sandbox-runtime so the `contained`/`sandboxed` tiers enforce, not just gate.
+- **Conversation mining** — the LLM-judge seam in `observe`: extract durable facts + "avoid X" lessons from the session conversation, not just the command log.
+- **Richer Gemini observe** — recover tool spans from Gemini's checkpoint files (it's the one thin host today).
+- **Cloud session tier** — container-per-worktree + local↔cloud sync (infra-gated).
+- **pi owned harness** — the stage-3 target: granular context/model control, gated on the efficiency benchmark.
 
 ## The spine
-
-**v0.2 — Knowledge phase 1** (entity resolution) → **v0.3 — the first eval lens** ([#10](https://github.com/h1902y/zuzuu/issues/10)): the piece that turns every module's phase-2 "mining" from manual to automatic — *observe → evaluate → propose → human approves → new generation*. That loop is the product ([DESIGN](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md)).
+The product is the loop: **observe → enhance → propose → review → write + snapshot** — human-gated, compounding. Everything above is in service of making that loop cheaper to run and richer to feed.

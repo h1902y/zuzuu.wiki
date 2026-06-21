@@ -1,51 +1,42 @@
 # The Knowledge module
 
-What's TRUE about your project — as **items you can read in git** and your agent treats as ground truth.
+What's TRUE about your project — as **notes you can read in git** and your agent treats as ground truth.
 
-## An item
+## A note
 
-`.zuzuu/knowledge/items/<id>.md` — text in your voice + typed metadata, registry-governed:
+`.zuzuu/knowledge/items/<id>.md` — text in your voice + typed frontmatter:
 
 ```markdown
 ---
-id: test-command
-type: command
-created_at: 2026-06-10T12:00:00Z
-status: active
-attributes:
-  command: npm test
+type: knowledge
+title: The test suite runs with npm test
+tags: [ci, testing]
 relations:
-  - type: relates-to
-    target: ci-pipeline
-provenance:
-  - session: ses_abc
-    ref: distill:commands
+  related-to: ci-pipeline
 ---
-The test suite runs with npm test.
+Run `npm test` from the repo root. Node ≥ 22.
 ```
 
-Types, attribute keys (with value validation), and relation types (with inverses) live in `.zuzuu/knowledge/registry/` — also reviewable files.
+Only `type` is required; unknown keys are preserved. The `id` is the filename. A `relations` map links notes into a typed graph (a bare target like `ci-pipeline` resolves to `knowledge:ci-pipeline`).
 
-## Three searches, one store
+## Query on demand — the context-frugal read
 
-A derived SQLite index (`index.db`, git-ignored, regenerable — files stay the truth) serves:
+A derived `node:sqlite` index (rebuilt from the files, never authoritative — the files are the truth) powers retrieval without loading the corpus into context:
 
 ```bash
-zuzuu recall "test command"                  # lexical (ranked)
-zuzuu recall --type command                  # relational filters (+ --attr k=v)
-zuzuu recall --related-to test-command       # graph traversal (+ --rel type, --depth n)
-zuzuu recall "how do tests run" --semantic   # vector (needs a local ollama — optional)
+zz query knowledge "test command"        # full-text search (FTS5), ranked
+zz query knowledge --tag ci              # filter by tag/type
+zz query knowledge --from knowledge:ci-pipeline --depth 2   # walk the relation graph
+zz query knowledge --dry-run             # just the count
 ```
+Output is **TOON** (token-dense, ~40% fewer tokens than JSON) and brief by default; `--full` adds bodies.
 
-## How knowledge gets in (always through you)
+## How knowledge gets in — always through you
 
 | Path | What happens |
 |---|---|
-| `zuzuu remember "fact" --type …` | direct write — **you are the gate** |
-| `zuzuu distill --all` | mines your real sessions (recurring commands, hot files, failing tools) → evidence-backed **proposals** |
-| agent inbox | your agent drops one fact per file in `knowledge/inbox/` (the injected block tells it to) → proposals |
-| **`zuzuu review`** | the gate: walk proposals y/n/e/s — approve writes the item, reject archives with your reason. **Nothing enters knowledge silently.** |
+| `zz observe` | re-reads your real sessions, mines what RECURRED (a hot file, a frequent failure) → evidence-backed **proposals** routed to the right module |
+| `zz enhance` | mines the run/event log (e.g. commands that run together) → relation proposals |
+| **`zz review`** | the gate: list proposals, `approve`/`reject`. Approve writes the note + logs the mutation + mints a generation; reject archives. **Nothing enters the brain silently.** |
 
-Entity resolution runs before you see a proposal: near-duplicates get matched to existing items (`enrich` merges new evidence in; `duplicate` adds nothing; `new` creates). Even *schema* goes through the gate — an unregistered key showing up repeatedly becomes a registry proposal.
-
-`zuzuu knowledge audit` checks health (registry drift, dangling relations); `zuzuu knowledge reindex` rebuilds the index (+ embeds, when ollama is around).
+The gate is the moat: automated memory systems poison themselves with confident-but-wrong reflections — the human gate is the one defense, and the design keeps it cheap (proposals are batched, ranked, and deduped). `zz check` reports health (broken links, orphans, stale/superseded notes).

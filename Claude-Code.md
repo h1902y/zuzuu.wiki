@@ -1,19 +1,19 @@
 # Host guide — Claude Code
 
-**The richest host.** Everything works here.
+**The richest host, and the verified one.** Everything works here.
 
 | Capability | State |
 |---|---|
-| post-hoc capture | ✅ rich: `session → turn → tool`, real durations, OK/ERROR status |
-| live capture | ✅ `SessionStart` / `Stop` / `SessionEnd` hooks |
+| observe (mine sessions) | ✅ rich — commands · files · failures · 2-gram sequences · corrective turns · destructive failures |
+| lifecycle hook | ✅ `SessionStart` / `Stop` / `SessionEnd` (`zz enable`) |
 | guardrails gate | ✅ `PreToolUse` — deny/ask before the tool runs |
 
-## How capture works
-Claude Code writes transcripts to `~/.claude/projects/<encoded-cwd>/<sessionId>.jsonl`. `zuzuu capture` parses them — `tool_use` blocks pair with `tool_result` by id, giving exact durations and error status.
+## How observe works (Design B)
+Claude Code writes transcripts to `~/.claude/projects/<encoded-cwd>/<sessionId>.jsonl`. `zz observe` **re-parses that transcript** (it never drives the agent): `tool_use` blocks pair with `tool_result` by id, so a failed `Bash` is tagged, files touched by Read/Write/Edit are mined, and corrective user turns ("no, don't… / always…") are flagged. Recurring signals across sessions become proposals you review.
 
-## Live mode (`zuzuu enable`)
-Writes hooks into `.claude/settings.json` (tagged, idempotent, removable with `zuzuu disable`). Every hook command is wrapped `… || true` — if zuzuu is ever missing, your agent is unaffected. Also adds narrow deny rules so the agent can't read zuzuu's own observability internals (`.zuzuu/.traces/`, `.zuzuu/.live/`) — the module folders stay readable.
+## Live mode (`zz enable`)
+Writes a hook block into `.claude/settings.json` (tagged `#zz-hook`, idempotent, removable with `zz disable`). Every hook command ends `|| true` — if zuzuu is ever missing, your agent is unaffected. Adds one narrow deny rule so the agent can't read zuzuu's own ephemeral state (`.zuzuu/.live/`); the note folders stay readable. On a session: **OPEN** grounds (writes the digest) + opens the session branch; **TURN** checkpoints; **END** squash-merges + runs `observe`.
 
 ## Worth knowing
-- `Stop` fires **per turn**, not at session end; `SessionEnd` is the real end (with a reason).
-- A killed terminal emits nothing — `zuzuu doctor` reconciles it to `abandoned` from the transcript, with the full trace intact.
+- `Stop` fires **per turn**, not at session end; `SessionEnd` is the real end.
+- A killed terminal emits nothing — `zz doctor` surfaces the leftover session branch (the recovery path), and `zz observe` still mines the transcript on disk.

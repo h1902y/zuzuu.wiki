@@ -1,50 +1,51 @@
 # Getting Started
 
 ## Prerequisites
-- **Node ≥ 22** (the OpenCode adapter uses the built-in `node:sqlite`)
-- For the *wrap-your-own-agent* path: at least one supported coding agent you've used (a session must exist to capture). **Not needed for `zuzuu code`** — it brings OpenCode.
+- **Node ≥ 22** (the OpenCode adapter uses the built-in `node:sqlite`).
+- For the *wrap-your-own-agent* path: at least one supported coding agent you've used (a session must exist to observe). **Not needed for `zz code`** — it brings OpenCode.
 
 ## Install
 ```bash
 npm install -g @zuzuucodes/cli    # zero dependencies; provides the `zz` (or `zuzuu`) command
 ```
 
-## Option A — `zuzuu code` (no agent yet? one command)
+## Option A — `zz code` (no agent yet? one command)
 ```bash
 cd your-project
-zuzuu code        # scaffolds the module home, installs + wires OpenCode, launches it
+zz code           # scaffold the home, install + wire OpenCode, launch it
 ```
-`zuzuu code` is the **bundled-host** path: it ensures the `.zuzuu/` module home, **detects OpenCode and offers to install it** on first run (`npm i -g opencode-ai` — a runtime peer, never an npm dependency, so zuzuu stays zero-dep), wires the zuzuu plugin (live capture + the guardrails gate + the session digest), and launches the real `opencode` interactively. We **configure + launch, never fork or drive** it. Flags: `[dir]`, `--model M` (forwarded to OpenCode), `--yes` (skip the install prompt), `-- …` (passthrough to opencode).
+`zz code` ensures the `.zuzuu/` home, **detects OpenCode and offers to install it** on first run (`npm i -g opencode-ai` — a runtime peer, never an npm dependency, so zuzuu stays zero-dep), wires the hooks, and launches the real `opencode` interactively. We **configure + launch, never fork or drive** it. Flags: `[dir]`, `--model M`, `--yes` (skip the install prompt), `-- …` (passthrough to opencode).
 
-## Option B — wrap the agent you already run · two minutes to a first trace
+## Option B — wrap the agent you already run
 ```bash
 cd your-project
-zuzuu init        # scaffold the module home (.zuzuu/, hidden like .git) — behaves like git init
-zuzuu status      # what hosts + sessions are visible on this machine
-zuzuu capture     # turn your latest agent session into an OpenTelemetry trace
-zuzuu trace --last
+zz init           # scaffold the home (.zuzuu/, hidden like .git) — behaves like git init
+zz enable         # wire the lifecycle hooks + the enforced guardrails gate
 ```
 
-`zuzuu capture` parses the session transcript your agent already wrote — no hooks, nothing running, nothing uploaded.
+`zz init` is a **git-citizen**: it plants `.zuzuu/` at your repo root and never `git init`s its own. `zz enable` installs the host hook block so the agent's lifecycle events + every tool call route through zuzuu — invisible, fail-open (it can never break your agent).
 
-## Go invisible (live capture + guardrails)
+## Use your agent, then grow the brain
+Work normally. Then mine what happened into proposals you review:
+
 ```bash
-zuzuu enable                     # Claude Code: lifecycle hooks + the PreToolUse guardrails gate
-zuzuu enable --host gemini-cli   # Gemini CLI: settings.json hooks (capture + gate)
-zuzuu enable --host codex        # Codex: .codex/hooks.json (capture + gate; interactive only)
-zuzuu enable --host opencode     # OpenCode: a bus plugin (capture + tool.execute.before gate)
-zuzuu enable --host pi           # pi: a .pi/extensions/ extension (capture + tool_call gate)
+zz observe                       # re-read your real sessions → evidence-backed proposals
+zz review                        # see them, ranked
+zz review approve actions <id>   # the human gate → writes the note + pins a generation
+zz act actions <id>              # run the procedure it just learned
 ```
-All five hosts now have live capture **and** an enforced guardrails gate. Then just work. Sessions record themselves (`active → completed`); killed terminals are reconciled by `zuzuu doctor` from the transcript still on disk — nothing is lost.
 
-> pi headless (`pi -p`) needs `--approve` to load the project extension; Codex live capture + gate are interactive-only.
+`zz observe` re-parses the session transcript your agent already wrote (**Design B** — we never drive the host) and mines recurring commands, hot files, and failures into typed proposals routed to the right module. **Nothing enters the brain without your `zz review` approval** — the human gate is the moat.
+
+Other verbs: `zz query <module> [text]` (FTS + graph) · `zz check` (broken links · orphans · stale) · `zz enhance` · `zz digest` (the session-start brief) · `zz session` (every session is a git branch) · `zz module <m> generations|rollback` · `zz migrate` (upgrade a pre-v2 home).
 
 ## Where your data lives
-- `.zuzuu/sessions.json` — small **tracked** index; every session linked to the git commit it ran at
-- `.zuzuu/.traces/*.otlp.jsonl` — OTLP/JSON trace blobs, **git-ignored**, local
-- Nothing leaves your machine. No raw tool input/output on traces — byte sizes only.
+- `.zuzuu/<module>/items/<id>.md` — your notes, plain text, tracked in git.
+- `.zuzuu/sessions.json` — a small **tracked** index; each session linked to the git commit it ran at.
+- `.zuzuu/.live/` — transient session state, **git-ignored**.
+- Nothing leaves your machine; transcripts are read **read-only**.
 
 ## Verify
 ```bash
-zuzuu doctor      # environment, module home, lost-session reconcile
+zz doctor         # node + git + the home + detected hosts + a crashed session's leftover branch
 ```
