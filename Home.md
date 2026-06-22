@@ -13,7 +13,7 @@ zz code
 
 One file format underlies the whole system: a **markdown body + YAML frontmatter**, distinguished by `type`. A **note** is one such file — one fact, optionally runnable. A **module** is a goal-shaped folder of notes; a **project** is the `.zuzuu/` home. The hierarchy is **note › module › project**.
 
-You **query** what's true, **act** on what runs, **check** integrity; zuzuu **observes** your sessions and the loop **enhances**; you **review** every write. Five verbs over plain files.
+You **query** what's true, **act** on what runs, **check** integrity; zuzuu **observes** your sessions and proposes; you **review** every write. Four verbs over plain files.
 
 ## This wiki
 

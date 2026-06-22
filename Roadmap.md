@@ -1,10 +1,10 @@
 # Roadmap
 
-The core was rebuilt greenfield in 2026-06 — the **envelope/note model**, the **five verbs**, the human-gated **loop**, and a concept-filed `src/` (~3.7k lines, zero-dep). What's shipped + verified is documented here; the *why* and the longer arc live in [docs/DESIGN.md](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md) and the build journal [docs/LOG.md](https://github.com/h1902y/zuzuu/blob/main/docs/LOG.md). Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](https://github.com/h1902y/zuzuu/milestones).
+The core was rebuilt greenfield in 2026-06 — the **envelope/note model**, the **four verbs**, the human-gated **loop**, and a concept-filed `src/` (~3.6k lines, zero-dep). What's shipped + verified is documented here; the *why* and the longer arc live in [docs/DESIGN.md](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md) and the build journal [docs/LOG.md](https://github.com/h1902y/zuzuu/blob/main/docs/LOG.md). Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](https://github.com/h1902y/zuzuu/milestones).
 
 ## Shipped (verified)
 - **The envelope** — one md+frontmatter format; note › module › project; zero-dep parse/serialize.
-- **The five verbs** — `query` (FTS + graph over a `node:sqlite` index) · `act` (run a note, gated, with a `run.allow` allowlist) · `check` (integrity) · `enhance` + `review` (the loop).
+- **The four verbs** — `query` (FTS + graph over a `node:sqlite` index) · `act` (run a note, gated, with a `run.allow` allowlist) · `check` (integrity) · `review` (the human gate). The producer is `observe` (mine real sessions → proposals).
 - **observe (Design B)** — re-parse the transcript, never drive the host; mine recurring commands/files/failures → routed proposals. Adapters for **5 hosts** (Claude Code · Codex · Gemini CLI · OpenCode · pi).
 - **The human gate** — every write to the brain through `zz review`; content-addressed per-module generations, rollback = pointer flip.
 - **Guardrails** — the enforced `PreToolUse` gate (rules are notes; fail-open; raw-command matching; ReDoS-guarded).
@@ -20,4 +20,4 @@ The core was rebuilt greenfield in 2026-06 — the **envelope/note model**, the 
 - **pi owned harness** — the stage-3 target: granular context/model control, gated on the efficiency benchmark.
 
 ## The spine
-The product is the loop: **observe → enhance → propose → review → write + snapshot** — human-gated, compounding. Everything above is in service of making that loop cheaper to run and richer to feed.
+The product is the loop: **observe → propose → review → write + snapshot** — human-gated, compounding. Everything above is in service of making that loop cheaper to run and richer to feed.

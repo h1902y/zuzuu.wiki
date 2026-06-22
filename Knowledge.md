@@ -35,8 +35,7 @@ Output is **TOON** (token-dense, ~40% fewer tokens than JSON) and brief by defau
 
 | Path | What happens |
 |---|---|
-| `zz observe` | re-reads your real sessions, mines what RECURRED (a hot file, a frequent failure) → evidence-backed **proposals** routed to the right module |
-| `zz enhance` | mines the run/event log (e.g. commands that run together) → relation proposals |
+| `zz observe` | re-reads your real sessions, mines what RECURRED (a hot file, a frequent failure, a recurring command) → evidence-backed **proposals** routed to the right module |
 | **`zz review`** | the gate: list proposals, `approve`/`reject`. Approve writes the note + logs the mutation + mints a generation; reject archives. **Nothing enters the brain silently.** |
 
 The gate is the moat: automated memory systems poison themselves with confident-but-wrong reflections — the human gate is the one defense, and the design keeps it cheap (proposals are batched, ranked, and deduped). `zz check` reports health (broken links, orphans, stale/superseded notes).
