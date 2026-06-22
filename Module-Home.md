@@ -2,8 +2,6 @@
 
 `zz init` scaffolds **`.zuzuu/`** — your agent's home, **hidden like `.git` and just as yours**. It's a **git-citizen**: it plants `.zuzuu/` at your repo root and **never `git init`s** its own. It stays out of your file tree (no name clashes, no clutter), but nothing about it is opaque — everything inside is plain text you can read, edit, and version, and the CLI is the porcelain (`zz status` / `zz explain` / `zz digest` show exactly what the agent knows and what's pending your approval). The only *visible* change `init` makes is a few `.gitignore` lines for the ephemeral paths. It is **idempotent** and **brownfield-safe** — it writes each file once, clobbers nothing, and reports what it skipped.
 
-> Came from a pre-v2 home (per-module `module.json` + kind-typed items)? Run `zz migrate` — it converts each `module.json` → a `module.md` envelope, folds `kind` → `type`, and preserves runnable actions. Git records clean renames.
-
 ## The five modules
 
 | Folder | Module | What belongs there |

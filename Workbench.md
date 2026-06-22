@@ -28,11 +28,9 @@ Every agent session runs on its own `zz/session-<id>` branch — created when th
 
 Each session gets **its own git worktree** (a separate checked-out copy on its session branch, under `.zuzuu/.worktrees/`, git-ignored), so you can run **multiple agents concurrently** without colliding over one working tree — and your main checkout never switches branches. Merges on exit are serialized; a conflict leaves that worktree in place. `zz doctor` surfaces a worktree left by a crashed session. CLI: `zz session worktree list|open|close|discard`.
 
-## Save & restore · replay
+## Changes & replay
 
-- **What changed** — every session has a *Changes* view (`zz session diff <id>`): the files it touched, with per-file diffs.
-- **Session manifest** — `zz session manifest <id>` shows (and `--write` saves) a portable, content-addressed definition of a session (host, state, branch/commit, counts). It's git-tracked, so it travels with your repo.
-- **Restore** — `zz session restore <id>` reconstitutes a session's worktree from its manifest so you can pick the work back up.
+- **What changed** — every session has a *Changes* view: the files it touched, with per-file diffs.
 - **Replay** — a saved `.cast` recording plays back with a seekable scrubber and **per-command chapter markers** (from the shell-integration's command marks).
 
 ## Requirements & notes

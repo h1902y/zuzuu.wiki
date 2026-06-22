@@ -11,7 +11,6 @@
 | Guardrail didn't block | Rules **fail open** by design: check the rule note parses (`zz check guardrails`), the `tool` matches, and the pattern hits the tool *input*. Matched decisions log to `.zuzuu/.live/guardrails-<session>.jsonl`. Note the gate is currently installed for **Claude Code** (`zz enable`); other hosts are observe-only for now (see [[Roadmap]]). |
 | `zz query` returns nothing for a known note | The index rebuilds on file change; if a write kept the same mtime+size it may lag — touch the file or re-run. `zz check` reports broken links/orphans. |
 | Node errors reading OpenCode sessions | Node ≥ 22 required (`node:sqlite`). |
-| A pre-v2 home (`module.json`, kind-typed items) | Run `zz migrate` — it converts manifests to `module.md`, folds `kind`→`type`, and preserves runnable actions. |
 | `zz act` refused a command | The guardrails gate denied it, or it failed the `run.allow` allowlist (an absolute path outside the repo is denied by design). The error names which. |
 | The model refused before the gate saw the tool call | Some models self-censor — that's the model, not zuzuu. Confirm the gate with a rule the model won't pre-refuse; real blocks log to `.zuzuu/.live/`. |
 

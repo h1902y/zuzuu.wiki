@@ -37,7 +37,7 @@ zz act actions <id>              # run the procedure it just learned
 
 `zz observe` re-parses the session transcript your agent already wrote (**Design B** — we never drive the host) and mines recurring commands, hot files, and failures into typed proposals routed to the right module. **Nothing enters the brain without your `zz review` approval** — the human gate is the moat.
 
-Other verbs: `zz query <module> [text]` (FTS + graph) · `zz check` (broken links · orphans · stale) · `zz enhance` · `zz digest` (the session-start brief) · `zz session` (every session is a git branch) · `zz module <m> generations|rollback` · `zz migrate` (upgrade a pre-v2 home).
+Other verbs: `zz query <module> [text]` (FTS + graph) · `zz check` (broken links · orphans · stale) · `zz enhance` · `zz digest` (the session-start brief) · `zz session` (every session is a git branch) · `zz module <m> generations|rollback`.
 
 ## Where your data lives
 - `.zuzuu/<module>/items/<id>.md` — your notes, plain text, tracked in git.

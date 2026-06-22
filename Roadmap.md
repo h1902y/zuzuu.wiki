@@ -1,19 +1,19 @@
 # Roadmap
 
-The core was rebuilt greenfield in 2026-06 — the **envelope/note model**, the **five verbs**, the human-gated **loop**, and a concept-filed `src/` (~3.8k lines, zero-dep). What's shipped + verified is documented here; the *why* and the longer arc live in [docs/DESIGN.md](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md) and the build journal [docs/LOG.md](https://github.com/h1902y/zuzuu/blob/main/docs/LOG.md). Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](https://github.com/h1902y/zuzuu/milestones).
+The core was rebuilt greenfield in 2026-06 — the **envelope/note model**, the **five verbs**, the human-gated **loop**, and a concept-filed `src/` (~3.7k lines, zero-dep). What's shipped + verified is documented here; the *why* and the longer arc live in [docs/DESIGN.md](https://github.com/h1902y/zuzuu/blob/main/docs/DESIGN.md) and the build journal [docs/LOG.md](https://github.com/h1902y/zuzuu/blob/main/docs/LOG.md). Live tracking: [issues](https://github.com/h1902y/zuzuu/issues) · [milestones](https://github.com/h1902y/zuzuu/milestones).
 
 ## Shipped (verified)
 - **The envelope** — one md+frontmatter format; note › module › project; zero-dep parse/serialize.
 - **The five verbs** — `query` (FTS + graph over a `node:sqlite` index) · `act` (run a note, gated, with a `run.allow` allowlist) · `check` (integrity) · `enhance` + `review` (the loop).
 - **observe (Design B)** — re-parse the transcript, never drive the host; mine recurring commands/files/failures → routed proposals. Adapters for **5 hosts** (Claude Code · Codex · Gemini CLI · OpenCode · pi).
-- **The human gate** — every write to the brain through `zz review`; content-addressed generations + whole-brain checkpoints, rollback = pointer flip.
+- **The human gate** — every write to the brain through `zz review`; content-addressed per-module generations, rollback = pointer flip.
 - **Guardrails** — the enforced `PreToolUse` gate (rules are notes; fail-open; raw-command matching; ReDoS-guarded).
-- **Session management** — session = git branch; per-session worktrees (concurrency); portable manifest + restore; navigable recording markers.
+- **Session management** — session = git branch (the branch *is* the record); per-session worktrees (concurrency); squash-merge on end; navigable recording markers.
 - **The CLI + workbench** — `zz` veneer over one `api`; the visual workbench (`zz web`).
 
 ## Next
 - **Host hook/gate parity** — the lifecycle hook + enforced gate are wired for **Claude Code**; re-wire the per-host enable for Codex (`.codex/hooks.json`), Gemini (`.gemini/settings.json`), OpenCode (plugin), pi (extension). observe already covers all five.
-- **Real containment for `act`** — bundle Anthropic's sandbox-runtime so the `contained`/`sandboxed` tiers enforce, not just gate.
+- **Real containment for `act`** — bundle a sandbox (e.g. Anthropic's sandbox-runtime — Seatbelt / bubblewrap) so runs can be OS-isolated, not just gated + allowlisted. (The earlier `contained`/`sandboxed` tier stubs were removed; this would reintroduce containment as a real, opt-in backend.)
 - **Conversation mining** — the LLM-judge seam in `observe`: extract durable facts + "avoid X" lessons from the session conversation, not just the command log.
 - **Richer Gemini observe** — recover tool spans from Gemini's checkpoint files (it's the one thin host today).
 - **Cloud session tier** — container-per-worktree + local↔cloud sync (infra-gated).

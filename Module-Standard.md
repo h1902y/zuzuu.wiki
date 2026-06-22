@@ -26,9 +26,9 @@ allows deletes under a path like `/tmp/x`.
 | **module** | a goal-shaped collection of notes | `<module>/module.md` (the manifest) + `items/` + `proposals/` |
 | **project** | the home for one repo | `.zuzuu/` (git-citizen, at the repo root) |
 
-A **module is generic** — it differs from another only by its `module.md` manifest, which declares `zu_type`/`note_type`, an `enhance.goal`, an optional `schema`, and which **capabilities** it exposes. There is no per-module code: adding a module is dropping a `module.md` in.
+A **module is generic** — it differs from another only by its `module.md` manifest, which declares `zu_type`/`note_type`, an `enhance.goal`, and which **capabilities** it exposes. There is no per-module code: adding a module is dropping a `module.md` in.
 
-A **runnable note** carries a `run` (and an optional `policy` with a containment tier + a `run.allow` allowlist) — that's how `zz act` executes a curated procedure. See [[Knowledge]] and [[Guardrails]] for typed examples.
+A **runnable note** carries a `run` (and an optional `policy` with a `run.allow` allowlist) — that's how `zz act` executes a curated procedure. See [[Knowledge]] and [[Guardrails]] for typed examples.
 
 ## Inspect it
 ```bash
@@ -36,11 +36,10 @@ zz module list                       # the modules + their capabilities
 zz query <module> [text]             # search notes (FTS + a typed link graph)
 zz check [module]                    # integrity: broken links · orphans · stale
 ```
-Migrating an older home (per-module `module.json` + kind-typed items)? `zz migrate` upgrades it to the envelope model.
 
 ## Generations are per-module
 
-Each module owns its **generation** lineage — approving a proposal advances *that* module, independent of the others. A **checkpoint** pins one generation per module into a coherent whole-brain version. Rollback restores note bytes exactly by flipping a pointer — never a `git revert`.
+Each module owns its **generation** lineage — approving a proposal advances *that* module, independent of the others. Rollback restores note bytes exactly by flipping a pointer — never a `git revert`; roll the whole brain back by rolling each module.
 
 ```bash
 zz module <m> generations            # the lineage (● = active)
