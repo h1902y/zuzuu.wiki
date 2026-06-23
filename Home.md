@@ -39,4 +39,5 @@ The **extended user guide** — how-tos, per-host detail, troubleshooting. The r
 - [[Guardrails]] — enforced rules on tool calls
 - Host guides: [[Claude Code]] · [[Codex]] · [[Gemini CLI]] · [[OpenCode]] · [[pi]]
 - [[Troubleshooting]] — `zz doctor` and the usual suspects
+- [[Glossary]] — the words zuzuu uses, in plain terms
 - [[Roadmap]] — where this is going

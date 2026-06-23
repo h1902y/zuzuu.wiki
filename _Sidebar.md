@@ -8,6 +8,7 @@
 - [[Knowledge]]
 - [[Guardrails]]
 - [[Troubleshooting]]
+- [[Glossary]]
 
 **Hosts**
 - [[Claude Code]]
