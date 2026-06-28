@@ -1,6 +1,6 @@
 # Guardrails — enforced, not advisory
 
-Rules evaluated **on every tool call** before it runs (the host's `PreToolUse` hook, installed by `zz enable`). A rule is just a **note** (`type: rule`) in the guardrails module — so guardrails grow and version exactly like everything else.
+Rules evaluated **on every tool call** before it runs (the host's `PreToolUse` hook, installed by `zz host enable` — still aliased as `zz enable`). A rule is just a **note** (`type: rule`) in the guardrails module — so guardrails grow and version exactly like everything else.
 
 ## A rule note
 
@@ -30,4 +30,4 @@ reason: destructive delete at filesystem root
 - **Observed:** every matched decision is logged to `.zuzuu/.live/guardrails-<session>.jsonl` — the safety trail.
 
 ## Honest scope
-A regex gate is a **policy check, not a sandbox** — it's the moat's first layer, but the real moat is the **human review gate** on every write to the brain. An `act` run is **gated + allowlisted** (`run.allow`), not OS-sandboxed — there is no containment backend bundled (a `contained`/srt tier was reserved but never wired, and was removed rather than ship a flag that doesn't isolate). The enforced `PreToolUse` gate is currently installed for **Claude Code** (`zz enable`); the same engine + the per-host hook wiring for the other four hosts is on the [[Roadmap]].
+A regex gate is a **policy check, not a sandbox** — it's the moat's first layer, but the real moat is the **human review gate** on every write to the brain. An `act` run is **gated + allowlisted** (`run.allow`), not OS-sandboxed — there is no containment backend bundled (a `contained`/srt tier was reserved but never wired, and was removed rather than ship a flag that doesn't isolate). The enforced `PreToolUse` gate is currently installed for **Claude Code** (`zz host enable`); the same engine + the per-host hook wiring for the other four hosts is on the [[Roadmap]].

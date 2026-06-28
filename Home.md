@@ -4,9 +4,9 @@
 
 ```bash
 npm install -g @zuzuucodes/cli
-zz init && zz enable             # wrap the agent you already run
+zz init && zz host enable        # wrap the agent you already run  (alias: zz enable)
 # — or, no agent yet? one command brings a fully-equipped OpenCode —
-zz code
+zz host code                     # (alias: zz code)
 ```
 
 ## Everything is an envelope
@@ -32,7 +32,7 @@ The **extended user guide** — how-tos, per-host detail, troubleshooting. The r
 ## Pages
 
 - [[Getting Started]] — install → init → your first proposals
-- [[Workbench]] — the visual way to run zuzuu (`zz web`)
+- [[Workbench]] — the visual way to run zuzuu (`zz host web`)
 - [[Module Standard]] — one envelope, every note and module
 - [[Module Home]] — what `zz init` scaffolds and why
 - [[Knowledge]] — notes, query-on-demand, the review gate

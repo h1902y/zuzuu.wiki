@@ -12,14 +12,14 @@
 | `instructions/` | directive — who to BE | project steering |
 | `guardrails/` | protective — what NOT to do | **enforced** tool-call rules — see [[Guardrails]] |
 
-Each module is just a `module.md` manifest + `items/` + `proposals/`. They're generic — the difference between them is the manifest (its `note_type`, `enhance.goal`, and the capabilities it exposes). `init` seeds the guardrails module with the hard-won rules (no-root-wipe, no-secret-reads, confirm-force-push).
+Each module is just a `module.md` manifest + `items/` + `proposals/`. They're generic — the difference between them is the manifest (its `note_type`, `enhance.goal`, the capabilities it exposes, and an optional typed-column **schema** that validates the module's notes — see [[Module Standard|Module-Standard]]). `init` seeds the guardrails module with the hard-won rules (no-root-wipe, no-secret-reads, confirm-force-push).
 
 ## See it explained, any time
 ```bash
 zz explain [home|loop|modules|verbs]   # what this home is, in plain words
 zz digest                              # the session-start brief — what's learned + what's pending
 zz review                              # the gate: approve/reject mined proposals (each approval mints a generation)
-zz module <m> generations              # the lineage you can roll back to
+zz gen list <m>                        # the lineage you can roll back to
 ```
 
 `.zuzuu/` also holds the loop's machinery, dot-prefixed + git-ignored: `.live/` (transient session state), `.generations/` (content-addressed snapshots), and the per-module `proposals/` queue (tracked). The durable brain — your notes and the module manifests — is plain tracked markdown.

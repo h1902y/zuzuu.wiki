@@ -30,6 +30,26 @@ A **module is generic** — it differs from another only by its `module.md` mani
 
 A **runnable note** carries a `run` (and an optional `policy` with a `run.allow` allowlist) — that's how `zz act` executes a curated procedure. See [[Knowledge]] and [[Guardrails]] for typed examples.
 
+## A module is a table (optional schema)
+
+Think of a module as a **table** and each note as a **row**. A module's `module.md` can declare a typed-column **schema** — a `fields` block naming each column and its type (`text`, `number`, `date`, `select` with a fixed option list, `link`, …) and whether it's required:
+
+```yaml
+fields:
+  - { name: status,  type: select, options: [open, done], required: true }
+  - { name: due,     type: date }
+  - { name: effort,  type: number }
+```
+
+When a schema is present, **every note in the module is validated against it** — a write with the wrong type or a missing required field is **rejected at the review gate**, so the table stays clean. Declare no schema and the module is **schemaless** — any column is allowed, fully flexible (the default). The [[Workbench]] grid renders typed inputs (a dropdown for `select`, a date picker, …) for any module that declares a schema.
+
+```bash
+zz module schema <m>                 # view a module's columns
+zz module add-column <m> <name> <type> [--required] [--options a,b]
+zz module alter-column <m> <name> [--type t] [--required] [--options a,b]
+zz module drop-column <m> <name>
+```
+
 ## Inspect it
 ```bash
 zz module list                       # the modules + their capabilities
@@ -42,6 +62,7 @@ zz check [module]                    # integrity: broken links · orphans · sta
 Each module owns its **generation** lineage — approving a proposal advances *that* module, independent of the others. Rollback restores note bytes exactly by flipping a pointer — never a `git revert`; roll the whole brain back by rolling each module.
 
 ```bash
-zz module <m> generations            # the lineage (● = active)
-zz module <m> rollback <n>           # restore a pinned moment
+zz gen list <m>                      # the lineage (● = active)
+zz gen rollback <m> <n>              # restore a pinned moment
 ```
+*(The older `zz module <m> generations|rollback` forms still work as aliases.)*
