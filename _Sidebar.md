@@ -19,3 +19,5 @@
 
 **Project**
 - [[Roadmap]]
+- [[Decision Log]]
+- [[Inspiration Log]]
