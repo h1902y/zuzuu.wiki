@@ -108,6 +108,7 @@ Status: **flagged, undecided, unbuilt.**
 - **Verify fixes with `node bin/zuzuu.mjs`, never the PATH `zuzuu`** — the global is the *published* version and silently lacks unpushed code.
 - **Hooks/plugins must never break the host** — always exit 0, spawn detached, degrade silently. The guardrails gate **fails open**: engine/rule errors emit no decision, never a block.
 - **Secrets never land in tracked files** — scan before commit/push; generated host-enablement config is git-ignored.
+- **The wiki is generated, not hand-edited.** The user guide's source of truth is `docs/guide/` in the main repo (reviewed in PRs, atomic with the code it documents); a GitHub Action (`publish-wiki.yml`) mirrors it to the `/wiki` tab on every merge to `main`. So the wiki can't drift from the repo — edit `docs/guide/`, never the wiki directly. *(2026-06-28 — superseded the earlier "hand-authored wiki, no automated sync" convention, which drifted after every redesign.)*
 
 ---
 
